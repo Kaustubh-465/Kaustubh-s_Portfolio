@@ -150,18 +150,19 @@ export const projects: Project[] = [
     featured: true
   },
   {
-    id: "media-downloader",
-    title: "Media Downloader Application (API & Multithreading)",
+    id: "krishi-rakshak-ai",
+    title: "KrishiRakshak AI — Crop Disease & Advisory Platform",
     category: "swe",
-    technologies: ["Python", "HTTP", "Regex", "Multithreading", "Automation"],
-    description: "High-performance media stream extraction and automated downloading utility using multi-threaded chunked data transfer.",
+    technologies: ["React", "TypeScript", "Vite", "Gemini API", "Tailwind CSS"],
+    description: "AI-driven agricultural assistant for real-time crop disease diagnosis, soil health management, and intelligent farming advisory.",
     highlights: [
-      "Engineered regex-based URL parsing engine to resolve dynamic media endpoints across multiple target platforms.",
-      "Implemented chunked I/O data streaming and multithreading, reducing download completion times significantly.",
-      "Architected robust error recovery handling for unsteady network requests and rate-limited API connections."
+      "Integrated Google Gemini multimodal API for instantaneous crop leaf image processing and disease detection.",
+      "Engineered an intuitive farmer-centric UI with localized agricultural recommendations and actionable remedy guides.",
+      "Built a modern serverless architecture with Vite & Tailwind CSS, deployed live on Vercel."
     ],
-    githubUrl: "https://github.com/Kaustubh-465",
-    featured: false
+    liveUrl: "https://project-voblj.vercel.app",
+    githubUrl: "https://github.com/Team-Nova-77/KrishiRakshak-AI.git",
+    featured: true
   },
   {
     id: "tcp-server",
