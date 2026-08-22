@@ -3,20 +3,15 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { projects } from '../data/portfolioData';
-import { RoleTrack } from '../types';
-import { ExternalLink, Github, Sparkles, FolderGit2, ArrowUpRight } from 'lucide-react';
+import { ProjectCategory } from '../types';
+import { Github, Sparkles, FolderGit2, ArrowUpRight } from 'lucide-react';
 
-interface ProjectsSectionProps {
-  currentTrack: RoleTrack;
-}
-
-export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ currentTrack }) => {
-  const [filter, setFilter] = useState<'all' | RoleTrack>('all');
-  const isSwe = currentTrack === 'swe';
+export const ProjectsSection: React.FC = () => {
+  const [filter, setFilter] = useState<ProjectCategory>('all');
 
   const displayedProjects = projects.filter((project) => {
     if (filter === 'all') return true;
-    return project.tracks.includes(filter);
+    return project.category === filter;
   });
 
   return (
@@ -28,15 +23,15 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ currentTrack }
             Portfolio Work
           </h2>
           <p className="text-3xl sm:text-4xl font-extrabold text-white">
-            Featured <span className={isSwe ? 'gradient-text-swe' : 'gradient-text-data'}>Projects</span>
+            Featured <span className="gradient-text">Projects</span>
           </p>
           <p className="text-sm text-slate-400 mt-3">
-            Real-world applications spanning AI Chatbots, RAG Pipelines, E-Commerce Analytics, and Automation.
+            Real-world applications spanning Supply Chain Analytics, Power BI, E-Commerce Market Intelligence, AI Chatbots, and Systems Engineering.
           </p>
         </div>
 
         {/* Filter Buttons */}
-        <div className="flex justify-center items-center gap-2 mb-12">
+        <div className="flex flex-wrap justify-center items-center gap-2 mb-12">
           <button
             onClick={() => setFilter('all')}
             className={`px-4 py-2 rounded-full text-xs font-semibold border transition-all ${
@@ -48,16 +43,6 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ currentTrack }
             All Projects ({projects.length})
           </button>
           <button
-            onClick={() => setFilter('swe')}
-            className={`px-4 py-2 rounded-full text-xs font-semibold border transition-all ${
-              filter === 'swe'
-                ? 'bg-sky-950 border-sky-500 text-sky-200 shadow-md'
-                : 'bg-slate-950/60 border-slate-800 text-slate-400 hover:text-slate-200'
-            }`}
-          >
-            🚀 Software & AI ({projects.filter((p) => p.tracks.includes('swe')).length})
-          </button>
-          <button
             onClick={() => setFilter('data')}
             className={`px-4 py-2 rounded-full text-xs font-semibold border transition-all ${
               filter === 'data'
@@ -65,7 +50,17 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ currentTrack }
                 : 'bg-slate-950/60 border-slate-800 text-slate-400 hover:text-slate-200'
             }`}
           >
-            📊 Data Analytics ({projects.filter((p) => p.tracks.includes('data')).length})
+            📊 Data Analytics & Dashboards ({projects.filter((p) => p.category === 'data').length})
+          </button>
+          <button
+            onClick={() => setFilter('swe')}
+            className={`px-4 py-2 rounded-full text-xs font-semibold border transition-all ${
+              filter === 'swe'
+                ? 'bg-sky-950 border-sky-500 text-sky-200 shadow-md'
+                : 'bg-slate-950/60 border-slate-800 text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            🚀 Software & AI Systems ({projects.filter((p) => p.category === 'swe').length})
           </button>
         </div>
 
@@ -162,3 +157,4 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ currentTrack }
     </section>
   );
 };
+

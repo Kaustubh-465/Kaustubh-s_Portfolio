@@ -3,15 +3,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { personalInfo } from '../data/portfolioData';
-import { RoleTrack } from '../types';
-import { GraduationCap, Award, BookOpen, UserCheck, ShieldCheck } from 'lucide-react';
+import { GraduationCap, BookOpen, UserCheck, ShieldCheck } from 'lucide-react';
 
-interface AboutSectionProps {
-  currentTrack: RoleTrack;
-}
-
-export const AboutSection: React.FC<AboutSectionProps> = ({ currentTrack }) => {
-  const isSwe = currentTrack === 'swe';
+export const AboutSection: React.FC = () => {
   const edu = personalInfo.education[0];
 
   return (
@@ -23,7 +17,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ currentTrack }) => {
             Background & Foundation
           </h2>
           <p className="text-3xl sm:text-4xl font-extrabold text-white">
-            About <span className={isSwe ? 'gradient-text-swe' : 'gradient-text-data'}>Kaustubh</span>
+            About <span className="gradient-text">Kaustubh</span>
           </p>
         </div>
 
@@ -38,23 +32,19 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ currentTrack }) => {
           >
             <div>
               <div className="flex items-center gap-3 mb-6">
-                <div
-                  className={`p-3 rounded-xl ${
-                    isSwe ? 'bg-sky-500/10 text-sky-400' : 'bg-emerald-500/10 text-emerald-400'
-                  }`}
-                >
+                <div className="p-3 rounded-xl bg-sky-500/10 text-sky-400">
                   <UserCheck className="w-6 h-6" />
                 </div>
                 <div>
                   <h3 className="text-xl font-bold text-white">
-                    {isSwe ? 'Software Engineer Persona' : 'Data Analyst Persona'}
+                    Data Analyst & Software Engineer
                   </h3>
                   <p className="text-xs text-slate-400">Final-Year Computer Science & Engineering Student</p>
                 </div>
               </div>
 
               <p className="text-slate-300 leading-relaxed text-base mb-6">
-                {personalInfo.summary[currentTrack]}
+                {personalInfo.summary}
               </p>
             </div>
 
@@ -62,7 +52,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ currentTrack }) => {
               <div className="bg-slate-900/60 p-4 rounded-xl border border-slate-800">
                 <p className="text-xs text-slate-400 font-medium">Core Focus</p>
                 <p className="text-sm font-bold text-white mt-1">
-                  {isSwe ? 'AI & Systems' : 'Analytics & EDA'}
+                  Analytics & Systems
                 </p>
               </div>
 
@@ -139,7 +129,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ currentTrack }) => {
 
             <div className="mt-6 pt-4 border-t border-slate-800/80 flex items-center gap-2 text-xs text-slate-400">
               <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>Full-time Availability for Software Engineer & Data Analyst Roles</span>
+              <span>Full-time Availability for Data Analyst & Software Engineering Roles</span>
             </div>
           </motion.div>
         </div>
@@ -147,3 +137,4 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ currentTrack }) => {
     </section>
   );
 };
+

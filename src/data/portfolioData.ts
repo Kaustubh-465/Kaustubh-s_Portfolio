@@ -7,18 +7,9 @@ export const personalInfo: PersonalInfo = {
   phone: "+91 8624869304",
   linkedin: "https://linkedin.com/in/kaustubh-d-divekar",
   github: "https://github.com/Kaustubh-465",
-  title: {
-    swe: "Software Engineer & AI Systems Developer",
-    data: "Data Analyst & Insights Engineer"
-  },
-  subTitle: {
-    swe: "Building robust software architectures, LLM workflows, RAG pipelines & high-performance APIs.",
-    data: "Transforming complex datasets into actionable business insights through interactive dashboards & EDA."
-  },
-  summary: {
-    swe: "Motivated final-year Computer Science and Engineering student with a strong foundation in Python, C++, Object-Oriented Programming (OOP), and Linux. Passionate about building robust software architectures and scalable AI systems, with expertise in LLM workflows and Retrieval-Augmented Generation (RAG). Demonstrated ability to rapidly prototype full-stack applications, optimize codebases, and integrate complex workflows.",
-    data: "Detail-oriented Computer Science and Engineering student with a strong foundation in Python, SQL, and data visualization. Passionate about transforming complex datasets into actionable insights through interactive dashboards. Seeking to leverage analytical problem-solving and software development skills in a Data Analyst position."
-  },
+  title: "Data Analyst & Software Engineer",
+  subTitle: "Transforming complex datasets into actionable business insights through interactive dashboards & building robust software architectures.",
+  summary: "Detail-oriented Computer Science and Engineering student with a strong foundation in Python, SQL, Power BI, and data visualization. Experienced in building end-to-end data analytics applications, interactive dashboards, robust software architectures, and AI workflows. Seeking to leverage analytical problem-solving and software development skills in Data Analyst and Software Engineering roles.",
   education: [
     {
       degree: "Bachelor of Technology in Computer Science & Engineering",
@@ -44,41 +35,38 @@ export const personalInfo: PersonalInfo = {
 export const skillCategories: SkillCategory[] = [
   {
     category: "Programming Languages",
-    trackTarget: "all",
     skills: [
       { name: "Python", isPrimary: true },
-      { name: "C++", isPrimary: true },
       { name: "SQL", isPrimary: true },
-      { name: "JavaScript", isPrimary: true },
-      { name: "Bash Scripting", isPrimary: false },
+      { name: "C++", isPrimary: true },
+      { name: "Bash (Shell Scripting)", isPrimary: false },
+      { name: "JavaScript", isPrimary: false },
       { name: "HTML/CSS", isPrimary: false }
     ]
   },
   {
+    category: "Data & Analytics",
+    skills: [
+      { name: "Power BI & DAX", isPrimary: true },
+      { name: "Exploratory Data Analysis (EDA)", isPrimary: true },
+      { name: "Data Cleaning Pipelines", isPrimary: true },
+      { name: "Data Visualization", isPrimary: true },
+      { name: "Statistical Tracking", isPrimary: true },
+      { name: "Market Intelligence Metrics", isPrimary: false }
+    ]
+  },
+  {
     category: "AI & Automation",
-    trackTarget: "swe",
     skills: [
       { name: "RAG Pipelines", isPrimary: true },
       { name: "Vector DBs (ChromaDB)", isPrimary: true },
       { name: "Ollama (Local LLMs)", isPrimary: true },
       { name: "Agentic Workflows", isPrimary: true },
-      { name: "Generative AI", isPrimary: true }
-    ]
-  },
-  {
-    category: "Data & Analytics",
-    trackTarget: "data",
-    skills: [
-      { name: "Exploratory Data Analysis (EDA)", isPrimary: true },
-      { name: "Data Cleaning Pipelines", isPrimary: true },
-      { name: "Data Visualization", isPrimary: true },
-      { name: "Statistical Tracking", isPrimary: true },
-      { name: "Market Intelligence Metrics", isPrimary: true }
+      { name: "Generative AI", isPrimary: false }
     ]
   },
   {
     category: "Core Computer Science",
-    trackTarget: "all",
     skills: [
       { name: "Object-Oriented Programming (OOP)", isPrimary: true },
       { name: "Data Structures & Algorithms", isPrimary: true },
@@ -89,26 +77,68 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     category: "Tools & Frameworks",
-    trackTarget: "all",
     skills: [
-      { name: "FastAPI", isPrimary: true },
       { name: "Streamlit", isPrimary: true },
-      { name: "Docker", isPrimary: true },
-      { name: "Linux (WSL)", isPrimary: true },
       { name: "PostgreSQL & MySQL", isPrimary: true },
       { name: "Redis", isPrimary: false },
+      { name: "Docker", isPrimary: true },
       { name: "Git / GitHub", isPrimary: true },
-      { name: "OSINT Tools", isPrimary: false },
-      { name: "CI/CD & LaTeX", isPrimary: false }
+      { name: "Linux (WSL)", isPrimary: true },
+      { name: "FastAPI", isPrimary: false },
+      { name: "LaTeX", isPrimary: false }
     ]
   }
 ];
 
 export const projects: Project[] = [
   {
+    id: "supply-chain-analytics",
+    title: "Supply Chain Analytics Dashboard",
+    category: "data",
+    technologies: ["Python", "MySQL", "Power BI", "DAX", "Data Analysis"],
+    description: "End-to-end supply chain analytics application monitoring delivery performance, carrier cost efficiency, and logistics hub operations across 25,000 shipment records.",
+    highlights: [
+      "Built an end-to-end supply chain analytics application to monitor delivery performance, carrier cost efficiency, and logistics hub operations across 25,000 shipment records.",
+      "Engineered a Python synthetic data generator and MySQL database schema with analytical SQL views to surface hub-carrier performance, monthly delivery trends, and customer fulfillment risk.",
+      "Authored a DAX measures catalog powering an interactive Power BI dashboard, calculating on-time delivery rate, freight cost percentage of revenue, and delay risk indicators."
+    ],
+    githubUrl: "https://github.com/Kaustubh-465",
+    featured: true
+  },
+  {
+    id: "ecommerce-analytics",
+    title: "E-commerce Market Intelligence Dashboard",
+    category: "data",
+    technologies: ["Python", "Streamlit", "Data Analysis", "Data Cleaning", "Pandas"],
+    description: "Interactive data dashboard built to analyze, visualize, and identify critical e-commerce consumer trends and revenue metrics.",
+    highlights: [
+      "Engineered an interactive data dashboard to analyze and visualize critical e-commerce business metrics.",
+      "Processed and structured raw sales datasets to identify consumer trends, delivering actionable market insights in a clean, user-friendly interface.",
+      "Optimized data handling workflows to ensure seamless, real-time filtering and graphical representation for end-users."
+    ],
+    liveUrl: "https://ecommercemarketintelligence.streamlit.app/",
+    githubUrl: "https://github.com/Kaustubh-465",
+    featured: true
+  },
+  {
+    id: "football-analyser",
+    title: "Football Analyser & Player Metrics App",
+    category: "data",
+    technologies: ["Python", "Streamlit", "Data Visualization", "EDA", "Statistics"],
+    description: "Comprehensive sports analytics application designed to track, compare, and visualize complex football player statistics and team performance.",
+    highlights: [
+      "Developed a comprehensive web application designed to track, compare, and visualize complex football statistics and team performance metrics.",
+      "Implemented efficient data cleaning pipelines to transform raw sports data into structured, easy-to-read visual insights.",
+      "Designed an intuitive frontend layout, enabling users to dynamically explore player analytics without technical friction."
+    ],
+    liveUrl: "https://football-analyser-8xawk7iseds53soddbjg3b.streamlit.app/",
+    githubUrl: "https://github.com/Kaustubh-465",
+    featured: true
+  },
+  {
     id: "rag-chatbot",
     title: "Contextual AI Chatbot & RAG Pipeline",
-    tracks: ["swe"],
+    category: "swe",
     technologies: ["Python", "FastAPI", "ChromaDB", "Ollama", "HTML/CSS/JS"],
     description: "Full-stack AI application featuring a custom Retrieval-Augmented Generation system for localized document querying with sub-second API latency.",
     highlights: [
@@ -120,39 +150,9 @@ export const projects: Project[] = [
     featured: true
   },
   {
-    id: "ecommerce-analytics",
-    title: "E-commerce Market Intelligence Dashboard",
-    tracks: ["data"],
-    technologies: ["Python", "Streamlit", "Data Analysis", "Data Cleaning", "Pandas"],
-    description: "Interactive data dashboard built to analyze, visualize, and identify critical e-commerce consumer trends and revenue metrics.",
-    highlights: [
-      "Processed and structured raw multi-source sales datasets to deliver actionable consumer behavior insights.",
-      "Optimized real-time filtering algorithms and dynamic chart generation in Streamlit for frictionless data exploration.",
-      "Engineered automated data cleaning pipelines ensuring zero missing value anomalies during peak filter operations."
-    ],
-    liveUrl: "https://ecommercemarketintelligence.streamlit.app/",
-    githubUrl: "https://github.com/Kaustubh-465",
-    featured: true
-  },
-  {
-    id: "football-analyser",
-    title: "Football Analyser & Player Metrics App",
-    tracks: ["data"],
-    technologies: ["Python", "Streamlit", "Data Visualization", "EDA", "Statistics"],
-    description: "Comprehensive sports analytics application designed to track, compare, and visualize complex football player statistics and team performance.",
-    highlights: [
-      "Developed custom data transformation pipelines to convert raw match events into easy-to-read statistical visual cards.",
-      "Designed interactive multi-metric comparison matrices allowing scouts to benchmark player performances across seasons.",
-      "Delivered clean visual storytelling through customized graphical layouts without technical friction."
-    ],
-    liveUrl: "https://football-analyser-8xawk7iseds53soddbjg3b.streamlit.app/",
-    githubUrl: "https://github.com/Kaustubh-465",
-    featured: true
-  },
-  {
     id: "media-downloader",
     title: "Media Downloader Application (API & Multithreading)",
-    tracks: ["swe", "data"],
+    category: "swe",
     technologies: ["Python", "HTTP", "Regex", "Multithreading", "Automation"],
     description: "High-performance media stream extraction and automated downloading utility using multi-threaded chunked data transfer.",
     highlights: [
@@ -161,12 +161,12 @@ export const projects: Project[] = [
       "Architected robust error recovery handling for unsteady network requests and rate-limited API connections."
     ],
     githubUrl: "https://github.com/Kaustubh-465",
-    featured: true
+    featured: false
   },
   {
     id: "tcp-server",
     title: "Custom TCP Server & Networking Architecture",
-    tracks: ["swe"],
+    category: "swe",
     technologies: ["Python", "Socket Programming", "TCP/IP", "Networking"],
     description: "Low-level TCP server built from scratch in Python to handle concurrent client sockets and data packet transmission.",
     highlights: [

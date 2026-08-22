@@ -1,15 +1,9 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { RoleTrack } from '../types';
-import { Menu, X, Terminal, BarChart3, FileText, Send } from 'lucide-react';
+import { Menu, X, FileText, Send } from 'lucide-react';
 
-interface NavbarProps {
-  currentTrack: RoleTrack;
-  onTrackChange: (track: RoleTrack) => void;
-}
-
-export const Navbar: React.FC<NavbarProps> = ({ currentTrack, onTrackChange }) => {
+export const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -41,13 +35,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTrack, onTrackChange }) =
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
         {/* Brand / Logo */}
         <a href="#" className="flex items-center gap-2 group">
-          <div
-            className={`w-9 h-9 rounded-lg flex items-center justify-center font-bold text-white transition-all duration-300 ${
-              currentTrack === 'swe'
-                ? 'bg-gradient-to-tr from-sky-500 to-indigo-600 shadow-lg shadow-sky-500/25 group-hover:scale-105'
-                : 'bg-gradient-to-tr from-emerald-500 to-teal-600 shadow-lg shadow-emerald-500/25 group-hover:scale-105'
-            }`}
-          >
+          <div className="w-9 h-9 rounded-lg flex items-center justify-center font-bold text-white transition-all duration-300 bg-gradient-to-tr from-sky-500 via-teal-500 to-indigo-600 shadow-lg shadow-sky-500/25 group-hover:scale-105">
             KD
           </div>
           <span className="font-bold text-lg tracking-tight text-white group-hover:text-sky-400 transition-colors">
@@ -68,21 +56,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTrack, onTrackChange }) =
           ))}
         </nav>
 
-        {/* Action Controls & Track Badge */}
+        {/* Action Controls */}
         <div className="hidden md:flex items-center gap-3">
-          <button
-            onClick={() => onTrackChange(currentTrack === 'swe' ? 'data' : 'swe')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all ${
-              currentTrack === 'swe'
-                ? 'bg-sky-950/60 border-sky-500/30 text-sky-300 hover:bg-sky-900/60'
-                : 'bg-emerald-950/60 border-emerald-500/30 text-emerald-300 hover:bg-emerald-900/60'
-            }`}
-            title="Toggle between Software Engineering and Data Analyst persona"
-          >
-            {currentTrack === 'swe' ? <Terminal className="w-3.5 h-3.5" /> : <BarChart3 className="w-3.5 h-3.5" />}
-            <span>{currentTrack === 'swe' ? 'SWE Mode' : 'Data Mode'}</span>
-          </button>
-
           <a
             href="#resumes"
             className="flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 transition-all shadow-sm"
@@ -90,21 +65,18 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTrack, onTrackChange }) =
             <FileText className="w-3.5 h-3.5" />
             <span>Resumes</span>
           </a>
+
+          <a
+            href="#contact"
+            className="flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full bg-gradient-to-r from-sky-600 to-teal-600 hover:from-sky-500 hover:to-teal-500 text-white shadow-md transition-all"
+          >
+            <Send className="w-3.5 h-3.5" />
+            <span>Get in Touch</span>
+          </a>
         </div>
 
         {/* Mobile Menu Trigger */}
         <div className="md:hidden flex items-center gap-2">
-          <button
-            onClick={() => onTrackChange(currentTrack === 'swe' ? 'data' : 'swe')}
-            className={`p-2 rounded-lg border text-xs ${
-              currentTrack === 'swe'
-                ? 'bg-sky-950/60 border-sky-500/30 text-sky-300'
-                : 'bg-emerald-950/60 border-emerald-500/30 text-emerald-300'
-            }`}
-          >
-            {currentTrack === 'swe' ? 'SWE' : 'Data'}
-          </button>
-
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/80 transition-colors"
@@ -144,3 +116,4 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTrack, onTrackChange }) =
     </header>
   );
 };
+

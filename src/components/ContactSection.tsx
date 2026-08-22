@@ -3,17 +3,11 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { personalInfo } from '../data/portfolioData';
-import { RoleTrack } from '../types';
-import { Mail, Phone, MapPin, Linkedin, Github, Send, CheckCircle2, MessageSquare } from 'lucide-react';
+import { Mail, Phone, Linkedin, Github, Send, CheckCircle2, MessageSquare } from 'lucide-react';
 
-interface ContactSectionProps {
-  currentTrack: RoleTrack;
-}
-
-export const ContactSection: React.FC<ContactSectionProps> = ({ currentTrack }) => {
+export const ContactSection: React.FC = () => {
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
-  const isSwe = currentTrack === 'swe';
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -34,10 +28,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ currentTrack }) 
             Get In Touch
           </h2>
           <p className="text-3xl sm:text-4xl font-extrabold text-white">
-            Let&apos;s Connect & <span className={isSwe ? 'gradient-text-swe' : 'gradient-text-data'}>Collaborate</span>
+            Let&apos;s Connect & <span className="gradient-text">Collaborate</span>
           </p>
           <p className="text-sm text-slate-400 mt-3">
-            Open for Software Engineer, AI Systems Developer, and Data Analyst full-time roles & projects.
+            Open for Data Analyst and Software Engineering full-time roles & projects.
           </p>
         </div>
 
@@ -194,11 +188,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ currentTrack }) 
 
                 <button
                   type="submit"
-                  className={`w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-semibold text-sm text-white shadow-lg transition-all ${
-                    isSwe
-                      ? 'bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 shadow-sky-500/20'
-                      : 'bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 shadow-emerald-500/20'
-                  }`}
+                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-semibold text-sm text-white shadow-lg transition-all bg-gradient-to-r from-sky-600 to-teal-600 hover:from-sky-500 hover:to-teal-500 shadow-sky-500/20"
                 >
                   <Send className="w-4 h-4" />
                   <span>Send Message</span>
@@ -211,3 +201,4 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ currentTrack }) 
     </section>
   );
 };
+

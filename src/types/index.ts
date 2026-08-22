@@ -1,10 +1,10 @@
-export type RoleTrack = 'swe' | 'data';
+export type ProjectCategory = 'all' | 'data' | 'swe';
 
 export interface PersonalInfo {
   name: string;
-  title: Record<RoleTrack, string>;
-  subTitle: Record<RoleTrack, string>;
-  summary: Record<RoleTrack, string>;
+  title: string;
+  subTitle: string;
+  summary: string;
   location: string;
   email: string;
   phone: string;
@@ -25,14 +25,13 @@ export interface Education {
 
 export interface SkillCategory {
   category: string;
-  trackTarget?: RoleTrack | 'all';
   skills: { name: string; level?: string; iconName?: string; isPrimary?: boolean }[];
 }
 
 export interface Project {
   id: string;
   title: string;
-  tracks: RoleTrack[];
+  category?: 'data' | 'swe';
   technologies: string[];
   description: string;
   highlights: string[];
@@ -50,9 +49,10 @@ export interface ExperienceItem {
 }
 
 export interface ResumeFile {
-  track: RoleTrack;
+  track: 'swe' | 'data';
   title: string;
   filename: string;
   downloadUrl: string;
   summary: string;
 }
+

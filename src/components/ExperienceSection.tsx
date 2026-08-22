@@ -3,16 +3,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { experienceData } from '../data/portfolioData';
-import { RoleTrack } from '../types';
 import { Briefcase, Calendar, CheckCircle2, Award } from 'lucide-react';
 
-interface ExperienceSectionProps {
-  currentTrack: RoleTrack;
-}
-
-export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ currentTrack }) => {
-  const isSwe = currentTrack === 'swe';
-
+export const ExperienceSection: React.FC = () => {
   return (
     <section id="experience" className="py-20 relative bg-slate-950/40 border-t border-slate-800/60">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -22,7 +15,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ currentTra
             Industry Exposure
           </h2>
           <p className="text-3xl sm:text-4xl font-extrabold text-white">
-            Virtual <span className={isSwe ? 'gradient-text-swe' : 'gradient-text-data'}>Experience</span> & Projects
+            Virtual <span className="gradient-text">Experience</span> & Projects
           </p>
         </div>
 
@@ -77,3 +70,4 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ currentTra
     </section>
   );
 };
+

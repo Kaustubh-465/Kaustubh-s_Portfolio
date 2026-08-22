@@ -1,15 +1,10 @@
 'use client';
 
 import React from 'react';
-import { RoleTrack } from '../types';
-import { ArrowUp, Github, Linkedin, Mail, Heart } from 'lucide-react';
+import { ArrowUp, Github, Linkedin, Mail } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
-interface FooterProps {
-  currentTrack: RoleTrack;
-}
-
-export const Footer: React.FC<FooterProps> = ({ currentTrack }) => {
+export const Footer: React.FC = () => {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -18,7 +13,7 @@ export const Footer: React.FC<FooterProps> = ({ currentTrack }) => {
     <footer className="py-12 bg-slate-950 border-t border-slate-800 text-slate-400 text-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center font-bold text-white text-sm">
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-sky-500 via-teal-500 to-indigo-600 flex items-center justify-center font-bold text-white text-sm">
             KD
           </div>
           <div>
@@ -33,7 +28,7 @@ export const Footer: React.FC<FooterProps> = ({ currentTrack }) => {
           <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">Next.js</span>
           <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">Tailwind CSS</span>
           <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">Framer Motion</span>
-          <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">Vercel Ready</span>
+          <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">TypeScript</span>
         </div>
 
         {/* Socials & Back to top */}
@@ -59,3 +54,4 @@ export const Footer: React.FC<FooterProps> = ({ currentTrack }) => {
     </footer>
   );
 };
+
