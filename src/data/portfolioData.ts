@@ -150,6 +150,20 @@ export const projects: Project[] = [
     featured: true
   },
   {
+    id: "media-downloader",
+    title: "Media Downloader Application (API & Multithreading)",
+    category: "swe",
+    technologies: ["Python", "HTTP", "Regex", "Multithreading", "Automation"],
+    description: "High-performance media stream extraction and automated downloading utility using multi-threaded chunked data transfer.",
+    highlights: [
+      "Engineered regex-based URL parsing engine to resolve dynamic media endpoints across multiple target platforms.",
+      "Implemented chunked I/O data streaming and multithreading, reducing download completion times significantly.",
+      "Architected robust error recovery handling for unsteady network requests and rate-limited API connections."
+    ],
+    githubUrl: "https://github.com/Kaustubh-465",
+    featured: false
+  },
+  {
     id: "krishi-rakshak-ai",
     title: "KrishiRakshak AI — Crop Disease & Advisory Platform",
     category: "swe",
@@ -163,20 +177,6 @@ export const projects: Project[] = [
     liveUrl: "https://project-voblj.vercel.app",
     githubUrl: "https://github.com/Team-Nova-77/KrishiRakshak-AI.git",
     featured: true
-  },
-  {
-    id: "tcp-server",
-    title: "Custom TCP Server & Networking Architecture",
-    category: "swe",
-    technologies: ["Python", "Socket Programming", "TCP/IP", "Networking"],
-    description: "Low-level TCP server built from scratch in Python to handle concurrent client sockets and data packet transmission.",
-    highlights: [
-      "Architected socket handling logic implementing custom byte framing and message boundary detection.",
-      "Tested connection stability under simulated network latency and high client socket connection spikes.",
-      "Mastered low-level network protocol design and buffer management."
-    ],
-    githubUrl: "https://github.com/Kaustubh-465",
-    featured: false
   }
 ];
 
