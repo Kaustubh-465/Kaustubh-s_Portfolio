@@ -172,9 +172,8 @@ export const projects: Project[] = [
     highlights: [
       "Integrated Google Gemini multimodal API for instantaneous crop leaf image processing and disease detection.",
       "Engineered an intuitive farmer-centric UI with localized agricultural recommendations and actionable remedy guides.",
-      "Built a modern serverless architecture with Vite & Tailwind CSS, deployed live on Vercel."
+      "Built a modern web architecture using Vite, TypeScript, and Tailwind CSS for rapid AI inference."
     ],
-    liveUrl: "https://project-voblj.vercel.app",
     githubUrl: "https://github.com/Team-Nova-77/KrishiRakshak-AI.git",
     featured: true
   }
