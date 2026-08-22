@@ -9,13 +9,13 @@ export const personalInfo: PersonalInfo = {
   github: "https://github.com/Kaustubh-465",
   title: "Data Analyst & Software Engineer",
   subTitle: "Transforming complex datasets into actionable business insights through interactive dashboards & building robust software architectures.",
-  summary: "Detail-oriented Computer Science and Engineering student with a strong foundation in Python, SQL, Power BI, and data visualization. Experienced in building end-to-end data analytics applications, interactive dashboards, robust software architectures, and AI workflows. Seeking to leverage analytical problem-solving and software development skills in Data Analyst and Software Engineering roles.",
+  summary: "Detail-oriented Computer Science and Engineering student with a strong foundation in Python, SQL, Advanced Excel, Power BI, and data visualization. Experienced in building end-to-end data analytics applications, interactive dashboards, robust software architectures, and AI workflows. Seeking to leverage analytical problem-solving and software development skills in Data Analyst and Software Engineering roles.",
   education: [
     {
       degree: "Bachelor of Technology in Computer Science & Engineering",
-      institution: "Tatyasaheb Kore Institute of Engineering and Technology, Shivaji University",
-      location: "Warananagar, Kolhapur, Maharashtra, India",
-      year: "2023 – Expected 2027",
+      institution: "Shivaji University (Tatyasaheb Kore Institute of Engineering and Technology)",
+      location: "Kolhapur, Maharashtra, India",
+      year: "2023 – 2027",
       cgpa: "7.34 / 10.0",
       grades: [
         { label: "CGPA", value: "7.34 / 10.0" },
@@ -47,12 +47,12 @@ export const skillCategories: SkillCategory[] = [
   {
     category: "Data & Analytics",
     skills: [
-      { name: "Power BI & DAX", isPrimary: true },
+      { name: "Power BI (DAX)", isPrimary: true },
+      { name: "Advanced Excel (Pivot Tables, Power Query)", isPrimary: true },
       { name: "Exploratory Data Analysis (EDA)", isPrimary: true },
-      { name: "Data Cleaning Pipelines", isPrimary: true },
+      { name: "Data Cleaning & Wrangling", isPrimary: true },
       { name: "Data Visualization", isPrimary: true },
-      { name: "Statistical Tracking", isPrimary: true },
-      { name: "Market Intelligence Metrics", isPrimary: false }
+      { name: "Statistical Tracking & Analysis", isPrimary: true }
     ]
   },
   {
@@ -95,7 +95,7 @@ export const projects: Project[] = [
     id: "supply-chain-analytics",
     title: "Supply Chain Analytics Dashboard",
     category: "data",
-    technologies: ["Python", "MySQL", "Power BI", "DAX", "Data Analysis"],
+    technologies: ["Python", "MySQL", "Power BI", "DAX", "Excel", "Data Analysis"],
     description: "End-to-end supply chain analytics application monitoring delivery performance, carrier cost efficiency, and logistics hub operations across 25,000 shipment records.",
     highlights: [
       "Built an end-to-end supply chain analytics application to monitor delivery performance, carrier cost efficiency, and logistics hub operations across 25,000 shipment records.",
@@ -197,15 +197,15 @@ export const resumeFiles: ResumeFile[] = [
   {
     track: "swe",
     title: "Software Engineer & AI Resume",
-    filename: "Kaustubh_Divekar_Software_Engineer_Resume.pdf",
-    downloadUrl: "/resumes/Kaustubh_Divekar_Software_Engineer_Resume.pdf",
+    filename: "Kaustubh_Divekar_Software_Engineer_Resume.html",
+    downloadUrl: "/resumes/Kaustubh_Divekar_Software_Engineer_Resume.html",
     summary: "Focused on AI Workflows, RAG Pipelines, Python, C++, FastAPI, ChromaDB, and Systems Engineering."
   },
   {
     track: "data",
     title: "Data Analyst Resume",
-    filename: "Kaustubh_Divekar_Data_Analyst_Resume.pdf",
-    downloadUrl: "/resumes/Kaustubh_Divekar_Data_Analyst_Resume.pdf",
-    summary: "Focused on Exploratory Data Analysis, SQL, Data Visualization, Streamlit, and E-commerce/Sports Analytics."
+    filename: "Kaustubh_Divekar_Data_Analyst_Resume.html",
+    downloadUrl: "/resumes/Kaustubh_Divekar_Data_Analyst_Resume.html",
+    summary: "Focused on Exploratory Data Analysis, SQL, Data Visualization, Streamlit, Advanced Excel, and Power BI."
   }
 ];
