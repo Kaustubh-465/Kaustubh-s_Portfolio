@@ -1,5 +1,8 @@
 import { NextResponse } from 'next/server';
+import nodemailer from 'nodemailer';
 import { personalInfo } from '../../../data/portfolioData';
+
+export const runtime = 'nodejs';
 
 interface ContactPayload {
   name?: string;
@@ -20,7 +23,7 @@ export async function POST(request: Request) {
 
   const name = (body.name ?? '').trim();
   const email = (body.email ?? '').trim();
-  const subject = (body.subject ?? '').trim() || `New inquiry from ${name} via KD.dev`;
+  const subject = (body.subject ?? '').trim() || `New inquiry from ${name} via ${personalInfo.brand}`;
   const message = (body.message ?? '').trim();
 
   if (!name || !email || !message) {
@@ -34,6 +37,68 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: 'Invalid email address.' }, { status: 400 });
   }
 
+  // 1. Gmail SMTP (set GMAIL_APP_PASSWORD in Vercel Environment Variables)
+  const gmailPass = process.env.GMAIL_APP_PASSWORD;
+  const gmailUser = process.env.GMAIL_USER || personalInfo.email;
+  if (gmailPass) {
+    try {
+      const transporter = nodemailer.createTransport({
+        service: 'gmail',
+        auth: {
+          user: gmailUser,
+          pass: gmailPass,
+        },
+      });
+
+      await transporter.sendMail({
+        from: `"${personalInfo.brand} Portfolio" <${gmailUser}>`,
+        to: personalInfo.email,
+        replyTo: `"${name}" <${email}>`,
+        subject: `[${personalInfo.brand}] ${subject}`,
+        text: `Sender: ${name} <${email}>\nSubject: ${subject}\n\n${message}`,
+      });
+
+      return NextResponse.json({ ok: true, configured: true, provider: 'gmail-smtp' });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'SMTP delivery failed.';
+      return NextResponse.json({ ok: false, error: msg }, { status: 502 });
+    }
+  }
+
+  // 2. Web3Forms (set WEB3FORMS_ACCESS_KEY in Vercel Environment Variables)
+  const web3FormsKey = process.env.WEB3FORMS_ACCESS_KEY;
+  if (web3FormsKey) {
+    try {
+      const w3Res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: web3FormsKey,
+          name,
+          email,
+          subject: `[${personalInfo.brand}] ${subject}`,
+          message,
+        }),
+      });
+
+      const w3Json = await w3Res.json().catch(() => ({}));
+      if (!w3Res.ok || !w3Json.success) {
+        return NextResponse.json(
+          { ok: false, error: w3Json.message || 'Web3Forms delivery failed.' },
+          { status: 502 }
+        );
+      }
+
+      return NextResponse.json({ ok: true, configured: true, provider: 'web3forms' });
+    } catch {
+      return NextResponse.json(
+        { ok: false, error: 'Unable to reach Web3Forms API.' },
+        { status: 502 }
+      );
+    }
+  }
+
+  // 3. Resend (set RESEND_API_KEY in Vercel Environment Variables)
   const resendKey = process.env.RESEND_API_KEY;
   if (resendKey) {
     const fromAddress =
@@ -65,31 +130,5 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true, configured: true, provider: 'resend' });
   }
 
-  const web3FormsKey = process.env.WEB3FORMS_ACCESS_KEY;
-  if (web3FormsKey) {
-    const w3Res = await fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
-        access_key: web3FormsKey,
-        name,
-        email,
-        subject: `[${personalInfo.brand}] ${subject}`,
-        message,
-      }),
-    });
-
-    const w3Json = await w3Res.json().catch(() => ({}));
-    if (!w3Res.ok || !w3Json.success) {
-      return NextResponse.json(
-        { ok: false, error: w3Json.message || 'Web3Forms delivery failed.' },
-        { status: 502 }
-      );
-    }
-
-    return NextResponse.json({ ok: true, configured: true, provider: 'web3forms' });
-  }
-
-  // No server-side email key configured; signal client to use FormSubmit relay.
   return NextResponse.json({ ok: false, configured: false });
 }

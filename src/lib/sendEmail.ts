@@ -10,28 +10,26 @@ export interface EmailRequest {
 export interface EmailResult {
   ok: boolean;
   provider?: string;
-  note?: string;
+  needsMailto?: boolean;
   error?: string;
 }
 
 /**
- * Sends a message to Kaustubh's email.
- * Tries the Next.js /api/contact route first (Resend/Web3Forms if configured on Vercel),
- * then falls back to FormSubmit AJAX relay targeting personalInfo.email.
+ * Sends a message via /api/contact (Gmail SMTP, Web3Forms, or Resend when configured),
+ * or Web3Forms client key if provided. When no server email provider is configured yet,
+ * returns needsMailto: true so the UI can open a pre-filled email draft cleanly.
  */
 export async function sendContactMessage(payload: EmailRequest): Promise<EmailResult> {
-  const subject = payload.subject?.trim() || `New message from ${payload.name} via ${personalInfo.brand}`;
+  const name = payload.name.trim();
+  const email = payload.email.trim();
+  const subject = payload.subject?.trim() || `New message from ${name} via ${personalInfo.brand}`;
+  const message = payload.message.trim();
 
   try {
     const apiRes = await fetch('/api/contact', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        name: payload.name.trim(),
-        email: payload.email.trim(),
-        subject,
-        message: payload.message.trim(),
-      }),
+      body: JSON.stringify({ name, email, subject, message }),
     });
 
     const apiData = await apiRes.json().catch(() => ({}));
@@ -39,7 +37,6 @@ export async function sendContactMessage(payload: EmailRequest): Promise<EmailRe
       return { ok: true, provider: apiData.provider || 'api' };
     }
 
-    // If the server is configured but returned a validation/provider error, surface it.
     if (apiData.configured !== false) {
       return {
         ok: false,
@@ -47,49 +44,43 @@ export async function sendContactMessage(payload: EmailRequest): Promise<EmailRe
       };
     }
   } catch {
-    // Proceed to FormSubmit client relay if /api/contact is unreachable.
+    return {
+      ok: false,
+      error: 'Could not reach the server. Please try again or use your email app below.',
+    };
   }
 
-  try {
-    const fsRes = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(personalInfo.email)}`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-      body: JSON.stringify({
-        name: payload.name.trim(),
-        email: payload.email.trim(),
-        _subject: `[${personalInfo.brand}] ${subject}`,
-        _template: 'table',
-        message: payload.message.trim(),
-      }),
-    });
-
-    const fsData = await fsRes.json().catch(() => ({}));
-    const succeeded = fsRes.ok && (fsData.success === true || fsData.success === 'true');
-
-    if (succeeded) {
+  const publicWeb3Key = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+  if (publicWeb3Key) {
+    try {
+      const w3Res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: publicWeb3Key,
+          name,
+          email,
+          subject: `[${personalInfo.brand}] ${subject}`,
+          message,
+        }),
+      });
+      const w3Data = await w3Res.json().catch(() => ({}));
+      if (w3Res.ok && w3Data.success) {
+        return { ok: true, provider: 'web3forms' };
+      }
       return {
-        ok: true,
-        provider: 'formsubmit',
-        note: typeof fsData.message === 'string' ? fsData.message : undefined,
+        ok: false,
+        error: w3Data.message || 'Web3Forms rejected the submission.',
+      };
+    } catch {
+      return {
+        ok: false,
+        error: 'Network error contacting Web3Forms. Please use the email app button below.',
       };
     }
-
-    return {
-      ok: false,
-      error:
-        typeof fsData.message === 'string'
-          ? fsData.message
-          : 'Email relay rejected the request. Please use the direct email link below.',
-    };
-  } catch {
-    return {
-      ok: false,
-      error: 'Network error while reaching the email service. Please use the direct email link below.',
-    };
   }
+
+  return { ok: false, needsMailto: true };
 }
 
 export function buildMailtoHref(subject: string, body: string): string {

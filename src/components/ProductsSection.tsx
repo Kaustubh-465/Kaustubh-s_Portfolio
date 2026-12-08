@@ -62,6 +62,9 @@ export const ProductsSection: React.FC = () => {
 
     if (res.ok) {
       setWaitlistRef(`KD-${selectedProduct.sku}-${Math.floor(1000 + Math.random() * 9000)}`);
+    } else if (res.needsMailto) {
+      window.location.href = getProductMailto(selectedProduct);
+      setWaitlistRef(`KD-${selectedProduct.sku}-${Math.floor(1000 + Math.random() * 9000)}`);
     } else {
       setSubmitError(res.error || 'Could not send request right now.');
     }

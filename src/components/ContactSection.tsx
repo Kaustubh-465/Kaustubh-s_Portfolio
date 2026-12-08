@@ -20,7 +20,14 @@ export const ContactSection: React.FC = () => {
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
   const [sending, setSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [mailtoPrompt, setMailtoPrompt] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  const buildDraftMailto = () =>
+    buildMailtoHref(
+      formData.subject.trim() || `Message from ${formData.name || 'Portfolio Visitor'}`,
+      `From: ${formData.name} (${formData.email})\n\n${formData.message}`
+    );
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -28,6 +35,7 @@ export const ContactSection: React.FC = () => {
 
     setSending(true);
     setErrorMsg(null);
+    setMailtoPrompt(null);
 
     const res = await sendContactMessage({
       name: formData.name,
@@ -41,15 +49,14 @@ export const ContactSection: React.FC = () => {
     if (res.ok) {
       setSubmitted(true);
       setFormData({ name: '', email: '', subject: '', message: '' });
+    } else if (res.needsMailto) {
+      const href = buildDraftMailto();
+      setMailtoPrompt(href);
+      window.location.href = href;
     } else {
       setErrorMsg(res.error || 'Failed to deliver message. Use the direct email button below.');
     }
   };
-
-  const fallbackMailto = buildMailtoHref(
-    formData.subject.trim() || `Message from ${formData.name || 'Portfolio Visitor'}`,
-    `From: ${formData.name} (${formData.email})\n\n${formData.message}`
-  );
 
   return (
     <section id="contact" className="py-20 relative bg-black/25 border-t border-white/10">
@@ -235,6 +242,22 @@ export const ContactSection: React.FC = () => {
                   />
                 </div>
 
+                {mailtoPrompt && (
+                  <div className="p-4 rounded-lg bg-black/60 border border-white/20 text-xs text-slate-200 space-y-2.5">
+                    <p>
+                      Opening your email app with your message pre-filled to{' '}
+                      <span className="pip-text-accent font-mono-tech">{personalInfo.email}</span>.
+                    </p>
+                    <a
+                      href={mailtoPrompt}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg pip-btn-primary font-semibold"
+                    >
+                      <Mail className="w-3.5 h-3.5" />
+                      <span>Open Email App</span>
+                    </a>
+                  </div>
+                )}
+
                 {errorMsg && (
                   <div className="p-3.5 rounded-lg bg-rose-950/50 border border-rose-500/40 text-xs text-rose-200 space-y-2">
                     <div className="flex items-start gap-2">
@@ -242,7 +265,7 @@ export const ContactSection: React.FC = () => {
                       <span>{errorMsg}</span>
                     </div>
                     <a
-                      href={fallbackMailto}
+                      href={buildDraftMailto()}
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-black/60 border border-white/20 text-white hover:border-white/40"
                     >
                       <Mail className="w-3.5 h-3.5" />
