@@ -37,7 +37,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: 'Invalid email address.' }, { status: 400 });
   }
 
-  // 1. Gmail SMTP (set GMAIL_APP_PASSWORD in Vercel Environment Variables)
+  // 1. Gmail SMTP (GMAIL_APP_PASSWORD + optional GMAIL_USER)
   const gmailPass = process.env.GMAIL_APP_PASSWORD;
   const gmailUser = process.env.GMAIL_USER || personalInfo.email;
   if (gmailPass) {
@@ -65,7 +65,7 @@ export async function POST(request: Request) {
     }
   }
 
-  // 2. Web3Forms (set WEB3FORMS_ACCESS_KEY in Vercel Environment Variables)
+  // 2. Web3Forms (WEB3FORMS_ACCESS_KEY)
   const web3FormsKey = process.env.WEB3FORMS_ACCESS_KEY;
   if (web3FormsKey) {
     try {
@@ -98,7 +98,39 @@ export async function POST(request: Request) {
     }
   }
 
-  // 3. Resend (set RESEND_API_KEY in Vercel Environment Variables)
+  // 3. Formspree (FORMSPREE_FORM_ID)
+  const formspreeId = process.env.FORMSPREE_FORM_ID;
+  if (formspreeId) {
+    try {
+      const fpRes = await fetch(`https://formspree.io/f/${formspreeId}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name,
+          email,
+          _subject: `[${personalInfo.brand}] ${subject}`,
+          message,
+        }),
+      });
+
+      if (!fpRes.ok) {
+        const fpErr = await fpRes.text();
+        return NextResponse.json(
+          { ok: false, error: `Formspree error: ${fpErr}` },
+          { status: 502 }
+        );
+      }
+
+      return NextResponse.json({ ok: true, configured: true, provider: 'formspree' });
+    } catch {
+      return NextResponse.json(
+        { ok: false, error: 'Unable to reach Formspree API.' },
+        { status: 502 }
+      );
+    }
+  }
+
+  // 4. Resend (RESEND_API_KEY)
   const resendKey = process.env.RESEND_API_KEY;
   if (resendKey) {
     const fromAddress =
@@ -130,5 +162,13 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true, configured: true, provider: 'resend' });
   }
 
-  return NextResponse.json({ ok: false, configured: false });
+  return NextResponse.json(
+    {
+      ok: false,
+      configured: false,
+      error:
+        'Direct email delivery is not configured on the server yet. Add WEB3FORMS_ACCESS_KEY or GMAIL_APP_PASSWORD in Vercel Environment Variables.',
+    },
+    { status: 503 }
+  );
 }

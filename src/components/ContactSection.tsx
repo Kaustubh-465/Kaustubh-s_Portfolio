@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { personalInfo } from '../data/portfolioData';
-import { sendContactMessage, buildMailtoHref } from '../lib/sendEmail';
+import { sendContactMessage } from '../lib/sendEmail';
 import {
   Mail,
   Phone,
@@ -20,14 +20,7 @@ export const ContactSection: React.FC = () => {
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
   const [sending, setSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [mailtoPrompt, setMailtoPrompt] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-
-  const buildDraftMailto = () =>
-    buildMailtoHref(
-      formData.subject.trim() || `Message from ${formData.name || 'Portfolio Visitor'}`,
-      `From: ${formData.name} (${formData.email})\n\n${formData.message}`
-    );
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -35,7 +28,6 @@ export const ContactSection: React.FC = () => {
 
     setSending(true);
     setErrorMsg(null);
-    setMailtoPrompt(null);
 
     const res = await sendContactMessage({
       name: formData.name,
@@ -49,12 +41,8 @@ export const ContactSection: React.FC = () => {
     if (res.ok) {
       setSubmitted(true);
       setFormData({ name: '', email: '', subject: '', message: '' });
-    } else if (res.needsMailto) {
-      const href = buildDraftMailto();
-      setMailtoPrompt(href);
-      window.location.href = href;
     } else {
-      setErrorMsg(res.error || 'Failed to deliver message. Use the direct email button below.');
+      setErrorMsg(res.error || 'Unable to send message right now.');
     }
   };
 
@@ -148,7 +136,7 @@ export const ContactSection: React.FC = () => {
             </div>
           </motion.div>
 
-          {/* Right Column: Message Form */}
+          {/* Right Column: Direct Message Form */}
           <motion.div
             initial={{ opacity: 0, x: 16 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -163,7 +151,7 @@ export const ContactSection: React.FC = () => {
               <div>
                 <h3 className="text-lg font-bold text-white">Send a Message</h3>
                 <p className="text-xs text-slate-400">
-                  Messages go directly to {personalInfo.email}
+                  Sent directly to {personalInfo.email}
                 </p>
               </div>
             </div>
@@ -173,7 +161,7 @@ export const ContactSection: React.FC = () => {
                 <CheckCircle2 className="w-10 h-10 pip-text-accent mx-auto" />
                 <h4 className="text-lg font-bold text-white">Message Sent!</h4>
                 <p className="text-xs text-slate-300 leading-relaxed">
-                  Your message has been delivered to Kaustubh&apos;s email ({personalInfo.email}).
+                  Your message has been delivered directly to Kaustubh&apos;s inbox ({personalInfo.email}).
                 </p>
                 <button
                   type="button"
@@ -242,35 +230,10 @@ export const ContactSection: React.FC = () => {
                   />
                 </div>
 
-                {mailtoPrompt && (
-                  <div className="p-4 rounded-lg bg-black/60 border border-white/20 text-xs text-slate-200 space-y-2.5">
-                    <p>
-                      Opening your email app with your message pre-filled to{' '}
-                      <span className="pip-text-accent font-mono-tech">{personalInfo.email}</span>.
-                    </p>
-                    <a
-                      href={mailtoPrompt}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg pip-btn-primary font-semibold"
-                    >
-                      <Mail className="w-3.5 h-3.5" />
-                      <span>Open Email App</span>
-                    </a>
-                  </div>
-                )}
-
                 {errorMsg && (
-                  <div className="p-3.5 rounded-lg bg-rose-950/50 border border-rose-500/40 text-xs text-rose-200 space-y-2">
-                    <div className="flex items-start gap-2">
-                      <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-400" />
-                      <span>{errorMsg}</span>
-                    </div>
-                    <a
-                      href={buildDraftMailto()}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-black/60 border border-white/20 text-white hover:border-white/40"
-                    >
-                      <Mail className="w-3.5 h-3.5" />
-                      <span>Open in Email App Instead</span>
-                    </a>
+                  <div className="p-3.5 rounded-lg bg-rose-950/50 border border-rose-500/40 text-xs text-rose-200 flex items-start gap-2">
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-400" />
+                    <span>{errorMsg}</span>
                   </div>
                 )}
 

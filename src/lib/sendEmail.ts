@@ -10,14 +10,12 @@ export interface EmailRequest {
 export interface EmailResult {
   ok: boolean;
   provider?: string;
-  needsMailto?: boolean;
   error?: string;
 }
 
 /**
- * Sends a message via /api/contact (Gmail SMTP, Web3Forms, or Resend when configured),
- * or Web3Forms client key if provided. When no server email provider is configured yet,
- * returns needsMailto: true so the UI can open a pre-filled email draft cleanly.
+ * Sends a message directly through /api/contact (or NEXT_PUBLIC_WEB3FORMS_KEY if configured)
+ * without opening the user's email client.
  */
 export async function sendContactMessage(payload: EmailRequest): Promise<EmailResult> {
   const name = payload.name.trim();
@@ -37,22 +35,9 @@ export async function sendContactMessage(payload: EmailRequest): Promise<EmailRe
       return { ok: true, provider: apiData.provider || 'api' };
     }
 
-    if (apiData.configured !== false) {
-      return {
-        ok: false,
-        error: apiData.error || 'Unable to send message right now.',
-      };
-    }
-  } catch {
-    return {
-      ok: false,
-      error: 'Could not reach the server. Please try again or use your email app below.',
-    };
-  }
-
-  const publicWeb3Key = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
-  if (publicWeb3Key) {
-    try {
+    // If a client-side Web3Forms public key is configured, try it before failing.
+    const publicWeb3Key = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+    if (apiData.configured === false && publicWeb3Key) {
       const w3Res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -70,19 +55,18 @@ export async function sendContactMessage(payload: EmailRequest): Promise<EmailRe
       }
       return {
         ok: false,
-        error: w3Data.message || 'Web3Forms rejected the submission.',
-      };
-    } catch {
-      return {
-        ok: false,
-        error: 'Network error contacting Web3Forms. Please use the email app button below.',
+        error: w3Data.message || 'Unable to send message via Web3Forms.',
       };
     }
+
+    return {
+      ok: false,
+      error: apiData.error || 'Unable to send message right now.',
+    };
+  } catch {
+    return {
+      ok: false,
+      error: 'Network error while sending your message. Please try again.',
+    };
   }
-
-  return { ok: false, needsMailto: true };
-}
-
-export function buildMailtoHref(subject: string, body: string): string {
-  return `mailto:${personalInfo.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }

@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { products } from '../data/portfolioData';
 import { ProductCategory, ProductItem } from '../types';
-import { sendContactMessage, buildMailtoHref } from '../lib/sendEmail';
+import { sendContactMessage } from '../lib/sendEmail';
 import {
   ShoppingBag,
   PackageCheck,
@@ -62,19 +62,10 @@ export const ProductsSection: React.FC = () => {
 
     if (res.ok) {
       setWaitlistRef(`KD-${selectedProduct.sku}-${Math.floor(1000 + Math.random() * 9000)}`);
-    } else if (res.needsMailto) {
-      window.location.href = getProductMailto(selectedProduct);
-      setWaitlistRef(`KD-${selectedProduct.sku}-${Math.floor(1000 + Math.random() * 9000)}`);
     } else {
       setSubmitError(res.error || 'Could not send request right now.');
     }
   };
-
-  const getProductMailto = (product: ProductItem) =>
-    buildMailtoHref(
-      `[KD.dev] Early Access Request: ${product.title}`,
-      `Hi Kaustubh,\n\nPlease notify me when ${product.title} launches.\n- Intended Use: ${useCase === 'personal' ? 'Personal Use' : 'Team / Commercial'}\n- Name: ${buyerName || 'N/A'}\n- Email: ${buyerEmail || 'N/A'}\n`
-    );
 
   const filterTabs: { id: ProductCategory; label: string; count: number }[] = [
     { id: 'all', label: 'All Products', count: products.length },
@@ -346,32 +337,23 @@ export const ProductsSection: React.FC = () => {
                     </div>
                   )}
 
-                  <div className="flex flex-col sm:flex-row gap-2.5">
-                    <button
-                      type="submit"
-                      disabled={submitting}
-                      className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-xs font-semibold pip-btn-primary disabled:opacity-60"
-                    >
-                      {submitting ? (
-                        <>
-                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                          <span>Sending...</span>
-                        </>
-                      ) : (
-                        <>
-                          <ShoppingBag className="w-3.5 h-3.5" />
-                          <span>Notify Me at Launch</span>
-                        </>
-                      )}
-                    </button>
-                    <a
-                      href={getProductMailto(selectedProduct)}
-                      className="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-black/60 border border-white/15 hover:border-white/35 text-xs font-medium text-slate-200"
-                    >
-                      <Mail className="w-3.5 h-3.5" />
-                      <span>Email App</span>
-                    </a>
-                  </div>
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-xs font-semibold pip-btn-primary disabled:opacity-60"
+                  >
+                    {submitting ? (
+                      <>
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        <span>Sending...</span>
+                      </>
+                    ) : (
+                      <>
+                        <ShoppingBag className="w-3.5 h-3.5" />
+                        <span>Notify Me at Launch</span>
+                      </>
+                    )}
+                  </button>
                 </form>
               )}
             </motion.div>
