@@ -4,13 +4,11 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { resumeFiles } from '../data/portfolioData';
 import { ResumeFile } from '../types';
-import { Download, Terminal, BarChart3, Gamepad2, Cpu, Eye } from 'lucide-react';
+import { Download, BarChart3, Gamepad2, Cpu, Eye } from 'lucide-react';
 
 export const ResumesSection: React.FC = () => {
   const getTrackIcon = (track: ResumeFile['track']) => {
     switch (track) {
-      case 'swe':
-        return <Terminal className="w-6 h-6" />;
       case 'gamedev':
         return <Gamepad2 className="w-6 h-6" />;
       case 'data-ai':
@@ -32,12 +30,12 @@ export const ResumesSection: React.FC = () => {
             Download <span className="gradient-text">Resumes</span>
           </h2>
           <p className="text-sm text-slate-300 mt-2 max-w-2xl">
-            Preview or download role-specific resumes tailored for Data Analytics, AI Systems, Software Engineering, and Game Development.
+            Preview or download role-specific resumes tailored for Data Analytics, AI Systems, and Game Development.
           </p>
         </div>
 
         {/* Resume Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-7 max-w-6xl">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
           {resumeFiles.map((resume) => (
             <motion.div
               key={resume.track}
@@ -45,7 +43,7 @@ export const ResumesSection: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4 }}
-              className="hud-panel hud-panel-hover hud-corners p-6 sm:p-8 rounded-xl flex flex-col justify-between"
+              className="hud-panel hud-panel-hover hud-corners p-6 sm:p-7 rounded-xl flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-3 mb-5 pb-4 border-b border-white/10">

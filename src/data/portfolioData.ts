@@ -401,13 +401,4 @@ export const resumeFiles: ResumeFile[] = [
     summary:
       'Engine systems in C++ (SDL3, Raylib, EnTT ECS) and gameplay prototypes in Unity (C#) & Godot 4 (GDScript), plus NPTEL VR & AI.',
   },
-  {
-    track: 'swe',
-    badge: 'Software & AI',
-    title: 'Software Engineer & AI Resume',
-    filename: 'Kaustubh_Divekar_Software_Engineer_Resume.html',
-    downloadUrl: '/resumes/Kaustubh_Divekar_Software_Engineer_Resume.html',
-    summary:
-      'Focused on AI Workflows, RAG Pipelines, Python, C++, FastAPI, ChromaDB, and Systems Engineering.',
-  },
 ];
