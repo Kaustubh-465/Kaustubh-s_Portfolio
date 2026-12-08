@@ -8,20 +8,16 @@ export const viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'KD.dev | Kaustubh Divekar — Software Engineer, Data Analyst & Builder',
+  title: 'KD.dev | Kaustubh Divekar — Portfolio',
   description:
-    'KD.dev — Tactical portfolio, digital products storefront, and open-source hub of Kaustubh Divekar. Specializing in Data Analytics, AI/RAG Systems, and Software Engineering.',
+    'KD.dev — Portfolio, developer products, and open-source work of Kaustubh Divekar (Data Analytics, AI/RAG Systems, and Software Engineering).',
   keywords: [
     'KD.dev',
     'Kaustubh Divekar',
     'Software Engineer',
     'Data Analyst',
     'Open Source',
-    'Developer Products',
-    'RAG Pipelines',
-    'Python',
-    'FastAPI',
-    'Power BI',
+    'Portfolio',
   ],
   authors: [{ name: 'Kaustubh Divekar' }],
 };
@@ -32,12 +28,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark scroll-smooth" data-phosphor="green" data-scanlines="on">
+    <html lang="en" className="dark scroll-smooth" data-phosphor="green">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>

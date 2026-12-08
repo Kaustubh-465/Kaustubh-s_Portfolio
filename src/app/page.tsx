@@ -15,41 +15,17 @@ import { Footer } from '../components/Footer';
 
 export default function Home() {
   return (
-    <main className="min-h-screen relative pip-grid-bg text-slate-100 overflow-x-hidden">
-      {/* Subtle CRT Scanline Layer (Toggleable via Navbar CRT control) */}
-      <div className="fixed inset-0 z-30 pip-scanlines" aria-hidden="true" />
-
-      {/* Handheld HUD Top Navigation & Telemetry Bezel */}
+    <main className="min-h-screen relative text-slate-100 overflow-x-hidden">
       <Navbar />
-
-      {/* Boot / Hero Diagnostics */}
       <HeroSection />
-
-      {/* 01 // Operator Profile */}
       <AboutSection />
-
-      {/* 02 // Technical Proficiencies */}
       <SkillsSection />
-
-      {/* 03 // Digital Products & Commercial Store */}
       <ProductsSection />
-
-      {/* 04 // Open Source Contributions */}
       <OpenSourceSection />
-
-      {/* 05 // Featured Projects */}
       <ProjectsSection />
-
-      {/* 06 // Virtual Experience */}
       <ExperienceSection />
-
-      {/* 07 // Resumes */}
       <ResumesSection />
-
-      {/* 08 // Contact Uplink */}
       <ContactSection />
-
-      {/* Footer */}
       <Footer />
     </main>
   );
