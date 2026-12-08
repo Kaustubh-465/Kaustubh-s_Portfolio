@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { ThemeProvider } from '../context/ThemeContext';
 
 export const viewport = {
   width: 'device-width',
@@ -7,9 +8,21 @@ export const viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'Kaustubh Divekar | Software Engineer & Data Analyst Portfolio',
-  description: 'Portfolio of Kaustubh Divekar - Computer Science & Engineering student specializing in Software Engineering, AI Systems (RAG, LLMs), and Data Analytics.',
-  keywords: ['Kaustubh Divekar', 'Software Engineer', 'Data Analyst', 'RAG Pipelines', 'Python', 'FastAPI', 'Streamlit', 'ChromaDB', 'Portfolio'],
+  title: 'KD.dev | Kaustubh Divekar — Software Engineer, Data Analyst & Builder',
+  description:
+    'KD.dev — Tactical portfolio, digital products storefront, and open-source hub of Kaustubh Divekar. Specializing in Data Analytics, AI/RAG Systems, and Software Engineering.',
+  keywords: [
+    'KD.dev',
+    'Kaustubh Divekar',
+    'Software Engineer',
+    'Data Analyst',
+    'Open Source',
+    'Developer Products',
+    'RAG Pipelines',
+    'Python',
+    'FastAPI',
+    'Power BI',
+  ],
   authors: [{ name: 'Kaustubh Divekar' }],
 };
 
@@ -19,9 +32,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark scroll-smooth">
-      <body className="bg-[#070a12] text-slate-100 antialiased selection:bg-sky-500 selection:text-white">
-        {children}
+    <html lang="en" className="dark scroll-smooth" data-phosphor="green" data-scanlines="on">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="antialiased selection:bg-emerald-500 selection:text-black">
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );

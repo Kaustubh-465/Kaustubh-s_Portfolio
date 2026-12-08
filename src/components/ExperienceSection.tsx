@@ -7,57 +7,63 @@ import { Briefcase, Calendar, CheckCircle2, Award } from 'lucide-react';
 
 export const ExperienceSection: React.FC = () => {
   return (
-    <section id="experience" className="py-20 relative bg-slate-950/40 border-t border-slate-800/60">
+    <section id="experience" className="py-20 relative bg-black/25 border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-xs uppercase tracking-widest font-bold text-sky-400 mb-2">
-            Industry Exposure
+        <div className="mb-12">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded text-[11px] font-mono-tech uppercase tracking-widest pip-badge mb-3">
+            <span>MODULE 06 // MISSION &amp; FIELD LOGS</span>
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+            Virtual <span className="gradient-text">Experience</span>
           </h2>
-          <p className="text-3xl sm:text-4xl font-extrabold text-white">
-            Virtual <span className="gradient-text">Experience</span> & Projects
-          </p>
         </div>
 
         {/* Experience Timeline */}
-        <div className="max-w-4xl mx-auto space-y-8">
+        <div className="max-w-4xl space-y-6">
           {experienceData.map((exp, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="glass-card p-6 sm:p-8 rounded-2xl relative"
+              transition={{ duration: 0.4 }}
+              className="hud-panel hud-panel-hover hud-corners p-6 sm:p-8 rounded-xl"
             >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-slate-800">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-5 border-b border-white/10">
                 <div className="flex items-start gap-4">
-                  <div className="p-3.5 rounded-2xl bg-gradient-to-tr from-sky-600 to-indigo-600 text-white shadow-lg shadow-sky-500/20 shrink-0">
-                    <Briefcase className="w-6 h-6" />
+                  <div className="p-3 rounded-lg pip-btn-primary shrink-0">
+                    <Briefcase className="w-5 h-5" />
                   </div>
                   <div>
                     <h3 className="text-xl font-bold text-white">{exp.role}</h3>
-                    <p className="text-sm font-semibold text-sky-400 mt-0.5">
-                      {exp.company} <span className="text-slate-400 font-normal">({exp.platform})</span>
+                    <p className="text-sm font-mono-tech font-semibold pip-text-accent mt-0.5">
+                      {exp.company}{' '}
+                      {exp.platform && (
+                        <span className="text-slate-400 font-normal">({exp.platform})</span>
+                      )}
                     </p>
                   </div>
                 </div>
 
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs font-medium text-slate-300 self-start sm:self-center">
-                  <Calendar className="w-3.5 h-3.5 text-sky-400" />
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-black/60 border border-white/15 text-xs font-mono-tech text-slate-300 self-start sm:self-center">
+                  <Calendar className="w-3.5 h-3.5 pip-text-accent" />
                   <span>{exp.period}</span>
                 </div>
               </div>
 
               <div className="space-y-3">
-                <h4 className="text-xs uppercase tracking-wider font-semibold text-slate-400 flex items-center gap-2">
-                  <Award className="w-4 h-4 text-amber-400" />
-                  <span>Key Deliverables & Technical Scope</span>
+                <h4 className="text-[11px] font-mono-tech uppercase tracking-wider font-semibold text-slate-400 flex items-center gap-2">
+                  <Award className="w-4 h-4 pip-text-accent" />
+                  <span>KEY_DELIVERABLES_&_SCOPE</span>
                 </h4>
-                <ul className="space-y-3 pl-1">
+                <ul className="space-y-2.5 pl-1">
                   {exp.highlights.map((h, i) => (
-                    <li key={i} className="flex items-start gap-3 text-sm text-slate-300 leading-relaxed">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-1" />
+                    <li
+                      key={i}
+                      className="flex items-start gap-3 text-sm text-slate-300 leading-relaxed"
+                    >
+                      <CheckCircle2 className="w-4 h-4 pip-text-accent shrink-0 mt-1" />
                       <span>{h}</span>
                     </li>
                   ))}
@@ -70,4 +76,3 @@ export const ExperienceSection: React.FC = () => {
     </section>
   );
 };
-

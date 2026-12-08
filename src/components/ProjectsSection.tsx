@@ -15,123 +15,130 @@ export const ProjectsSection: React.FC = () => {
   });
 
   return (
-    <section id="projects" className="py-20 relative border-t border-slate-800/60">
+    <section id="projects" className="py-20 relative border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <h2 className="text-xs uppercase tracking-widest font-bold text-sky-400 mb-2">
-            Portfolio Work
-          </h2>
-          <p className="text-3xl sm:text-4xl font-extrabold text-white">
+        <div className="mb-10">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded text-[11px] font-mono-tech uppercase tracking-widest pip-badge mb-3">
+            <span>MODULE 05 // DEPLOYED SYSTEMS &amp; DATA BUILDS</span>
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
             Featured <span className="gradient-text">Projects</span>
-          </p>
-          <p className="text-sm text-slate-400 mt-3">
-            Real-world applications spanning Supply Chain Analytics, Power BI, E-Commerce Market Intelligence, AI Chatbots, and Systems Engineering.
+          </h2>
+          <p className="text-sm text-slate-400 mt-2 max-w-2xl">
+            Production case studies spanning Supply Chain Analytics, Power BI, E-Commerce Market Intelligence, Local RAG Chatbots, and Systems Engineering.
           </p>
         </div>
 
         {/* Filter Buttons */}
-        <div className="flex flex-wrap justify-center items-center gap-2 mb-12">
+        <div className="flex flex-wrap items-center gap-2 mb-10">
           <button
+            type="button"
             onClick={() => setFilter('all')}
-            className={`px-4 py-2 rounded-full text-xs font-semibold border transition-all ${
+            className={`px-4 py-2 rounded-md text-xs font-mono-tech font-semibold border transition-all ${
               filter === 'all'
-                ? 'bg-slate-800 border-slate-600 text-white shadow-md'
-                : 'bg-slate-950/60 border-slate-800 text-slate-400 hover:text-slate-200'
+                ? 'pip-badge shadow-sm'
+                : 'bg-black/40 border-white/10 text-slate-400 hover:text-white hover:border-white/25'
             }`}
           >
-            All Projects ({projects.length})
+            ALL_BUILDS [{projects.length}]
           </button>
           <button
+            type="button"
             onClick={() => setFilter('data')}
-            className={`px-4 py-2 rounded-full text-xs font-semibold border transition-all ${
+            className={`px-4 py-2 rounded-md text-xs font-mono-tech font-semibold border transition-all ${
               filter === 'data'
-                ? 'bg-emerald-950 border-emerald-500 text-emerald-200 shadow-md'
-                : 'bg-slate-950/60 border-slate-800 text-slate-400 hover:text-slate-200'
+                ? 'pip-badge shadow-sm'
+                : 'bg-black/40 border-white/10 text-slate-400 hover:text-white hover:border-white/25'
             }`}
           >
-            📊 Data Analytics & Dashboards ({projects.filter((p) => p.category === 'data').length})
+            DATA_&_BI [{projects.filter((p) => p.category === 'data').length}]
           </button>
           <button
+            type="button"
             onClick={() => setFilter('swe')}
-            className={`px-4 py-2 rounded-full text-xs font-semibold border transition-all ${
+            className={`px-4 py-2 rounded-md text-xs font-mono-tech font-semibold border transition-all ${
               filter === 'swe'
-                ? 'bg-sky-950 border-sky-500 text-sky-200 shadow-md'
-                : 'bg-slate-950/60 border-slate-800 text-slate-400 hover:text-slate-200'
+                ? 'pip-badge shadow-sm'
+                : 'bg-black/40 border-white/10 text-slate-400 hover:text-white hover:border-white/25'
             }`}
           >
-            🚀 Software & AI Systems ({projects.filter((p) => p.category === 'swe').length})
+            SWE_&_AI [{projects.filter((p) => p.category === 'swe').length}]
           </button>
         </div>
 
         {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
           <AnimatePresence mode="popLayout">
             {displayedProjects.map((project) => (
               <motion.div
                 key={project.id}
                 layout
-                initial={{ opacity: 0, scale: 0.95 }}
+                initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.4 }}
-                className="glass-card glass-card-hover rounded-2xl p-6 flex flex-col justify-between relative group"
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.35 }}
+                className="hud-panel hud-panel-hover hud-corners rounded-xl p-6 flex flex-col justify-between group"
               >
                 <div>
-                  {/* Top Bar: Icon & Badges */}
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-sky-400">
-                      <FolderGit2 className="w-5 h-5" />
-                    </div>
+                  {/* Top Bar */}
+                  <div className="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-white/10">
                     <div className="flex items-center gap-2">
-                      {project.featured && (
-                        <span className="inline-flex items-center gap-1 text-[10px] uppercase font-extrabold px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/30">
-                          <Sparkles className="w-3 h-3" />
-                          Featured
-                        </span>
-                      )}
+                      <div className="p-2 rounded-lg bg-black/60 border border-white/10 pip-text-accent">
+                        <FolderGit2 className="w-4 h-4" />
+                      </div>
+                      <span className="text-[11px] font-mono-tech uppercase text-slate-400">
+                        {project.category === 'data' ? 'DATA_NODE' : 'SYS_NODE'}
+                      </span>
                     </div>
+
+                    {project.featured && (
+                      <span className="inline-flex items-center gap-1 text-[10px] font-mono-tech uppercase font-bold px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/40">
+                        <Sparkles className="w-3 h-3" />
+                        FEATURED
+                      </span>
+                    )}
                   </div>
 
                   {/* Title & Description */}
-                  <h3 className="text-xl font-bold text-white mb-2 group-hover:text-sky-300 transition-colors">
+                  <h3 className="text-lg font-bold text-white mb-2 group-hover:pip-text-accent transition-colors">
                     {project.title}
                   </h3>
                   <p className="text-xs text-slate-300 mb-4 leading-relaxed">
                     {project.description}
                   </p>
 
-                  {/* Highlights Bullet List */}
-                  <ul className="space-y-2 mb-6">
+                  {/* Highlights */}
+                  <ul className="space-y-1.5 mb-5">
                     {project.highlights.map((h, i) => (
                       <li key={i} className="flex items-start gap-2 text-xs text-slate-400">
-                        <span className="text-sky-400 font-bold mt-0.5">•</span>
+                        <span className="font-mono-tech pip-text-accent mt-0.5">&gt;</span>
                         <span>{h}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                {/* Tech Stack Pills & Links */}
+                {/* Tech Stack & Links */}
                 <div>
-                  <div className="flex flex-wrap gap-1.5 mb-6 pt-4 border-t border-slate-800/80">
+                  <div className="flex flex-wrap gap-1.5 mb-5 pt-4 border-t border-white/10">
                     {project.technologies.map((tech) => (
                       <span
                         key={tech}
-                        className="px-2.5 py-1 rounded-md bg-slate-900 text-[11px] font-medium text-slate-300 border border-slate-800"
+                        className="px-2 py-0.5 rounded bg-black/50 text-[11px] font-mono-tech text-slate-300 border border-white/10"
                       >
                         {tech}
                       </span>
                     ))}
                   </div>
 
-                  <div className="flex items-center gap-3 pt-2">
+                  <div className="flex items-center gap-2.5">
                     {project.liveUrl && (
                       <a
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold transition-colors shadow-sm"
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg pip-btn-primary text-xs font-mono-tech font-bold uppercase transition-all"
                       >
                         <span>Live Demo</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
@@ -142,10 +149,10 @@ export const ProjectsSection: React.FC = () => {
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 text-xs font-semibold transition-colors"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-black/60 hover:bg-black text-slate-200 border border-white/15 hover:border-white/35 text-xs font-mono-tech font-semibold transition-colors"
                     >
-                      <Github className="w-3.5 h-3.5" />
-                      <span>Code Repository</span>
+                      <Github className="w-3.5 h-3.5 pip-text-accent" />
+                      <span>Repository</span>
                     </a>
                   </div>
                 </div>
@@ -157,4 +164,3 @@ export const ProjectsSection: React.FC = () => {
     </section>
   );
 };
-

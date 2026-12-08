@@ -20,88 +20,96 @@ export const ContactSection: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-20 relative bg-slate-950/40 border-t border-slate-800/60">
+    <section id="contact" className="py-20 relative bg-black/25 border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-xs uppercase tracking-widest font-bold text-sky-400 mb-2">
-            Get In Touch
+        <div className="mb-12">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded text-[11px] font-mono-tech uppercase tracking-widest pip-badge mb-3">
+            <span>MODULE 08 // COMMS UPLINK</span>
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+            Establish <span className="gradient-text">Contact</span>
           </h2>
-          <p className="text-3xl sm:text-4xl font-extrabold text-white">
-            Let&apos;s Connect & <span className="gradient-text">Collaborate</span>
-          </p>
-          <p className="text-sm text-slate-400 mt-3">
-            Open for Data Analyst and Software Engineering full-time roles & projects.
+          <p className="text-sm text-slate-400 mt-2 max-w-2xl">
+            Open for Data Analyst &amp; Software Engineering roles, custom product licensing, and open-source collaborations.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 max-w-6xl mx-auto">
-          {/* Left Column: Contact Cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 max-w-6xl">
+          {/* Left Column: Contact Channels */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
+            initial={{ opacity: 0, x: -16 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.4 }}
             className="lg:col-span-5 space-y-4"
           >
-            <div className="glass-card p-6 rounded-2xl border-slate-800 flex items-start gap-4">
-              <div className="p-3 rounded-xl bg-sky-500/10 text-sky-400 shrink-0">
-                <Mail className="w-6 h-6" />
+            <div className="hud-panel hud-panel-hover p-5 rounded-xl flex items-start gap-4">
+              <div className="p-3 rounded-lg bg-black/60 border border-white/15 pip-text-accent shrink-0">
+                <Mail className="w-5 h-5" />
               </div>
-              <div>
-                <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Direct Email</h4>
+              <div className="min-w-0">
+                <h4 className="text-[10px] font-mono-tech font-semibold text-slate-400 uppercase tracking-wider">
+                  DIRECT_EMAIL
+                </h4>
                 <a
                   href={`mailto:${personalInfo.email}`}
-                  className="text-base font-bold text-white hover:text-sky-400 transition-colors break-all mt-1 block"
+                  className="text-sm sm:text-base font-mono-tech font-bold text-white hover:pip-text-accent transition-colors break-all mt-1 block"
                 >
                   {personalInfo.email}
                 </a>
               </div>
             </div>
 
-            <div className="glass-card p-6 rounded-2xl border-slate-800 flex items-start gap-4">
-              <div className="p-3 rounded-xl bg-emerald-500/10 text-emerald-400 shrink-0">
-                <Phone className="w-6 h-6" />
+            <div className="hud-panel hud-panel-hover p-5 rounded-xl flex items-start gap-4">
+              <div className="p-3 rounded-lg bg-black/60 border border-white/15 pip-text-accent shrink-0">
+                <Phone className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Phone / WhatsApp</h4>
+                <h4 className="text-[10px] font-mono-tech font-semibold text-slate-400 uppercase tracking-wider">
+                  VOICE_/_WHATSAPP
+                </h4>
                 <a
                   href={`tel:${personalInfo.phone}`}
-                  className="text-base font-bold text-white hover:text-emerald-400 transition-colors mt-1 block"
+                  className="text-sm sm:text-base font-mono-tech font-bold text-white hover:pip-text-accent transition-colors mt-1 block"
                 >
                   {personalInfo.phone}
                 </a>
               </div>
             </div>
 
-            <div className="glass-card p-6 rounded-2xl border-slate-800 flex items-start gap-4">
-              <div className="p-3 rounded-xl bg-purple-500/10 text-purple-400 shrink-0">
-                <Linkedin className="w-6 h-6" />
+            <div className="hud-panel hud-panel-hover p-5 rounded-xl flex items-start gap-4">
+              <div className="p-3 rounded-lg bg-black/60 border border-white/15 pip-text-accent shrink-0">
+                <Linkedin className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-wider">LinkedIn Profile</h4>
+                <h4 className="text-[10px] font-mono-tech font-semibold text-slate-400 uppercase tracking-wider">
+                  LINKEDIN_NODE
+                </h4>
                 <a
                   href={personalInfo.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-base font-bold text-white hover:text-purple-400 transition-colors mt-1 block"
+                  className="text-sm sm:text-base font-mono-tech font-bold text-white hover:pip-text-accent transition-colors mt-1 block"
                 >
                   kaustubh-d-divekar
                 </a>
               </div>
             </div>
 
-            <div className="glass-card p-6 rounded-2xl border-slate-800 flex items-start gap-4">
-              <div className="p-3 rounded-xl bg-indigo-500/10 text-indigo-400 shrink-0">
-                <Github className="w-6 h-6" />
+            <div className="hud-panel hud-panel-hover p-5 rounded-xl flex items-start gap-4">
+              <div className="p-3 rounded-lg bg-black/60 border border-white/15 pip-text-accent shrink-0">
+                <Github className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-wider">GitHub Codebase</h4>
+                <h4 className="text-[10px] font-mono-tech font-semibold text-slate-400 uppercase tracking-wider">
+                  GITHUB_CODEBASE
+                </h4>
                 <a
                   href={personalInfo.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-base font-bold text-white hover:text-indigo-400 transition-colors mt-1 block"
+                  className="text-sm sm:text-base font-mono-tech font-bold text-white hover:pip-text-accent transition-colors mt-1 block"
                 >
                   Kaustubh-465
                 </a>
@@ -109,89 +117,101 @@ export const ContactSection: React.FC = () => {
             </div>
           </motion.div>
 
-          {/* Right Column: Contact Form */}
+          {/* Right Column: Transmission Form */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
+            initial={{ opacity: 0, x: 16 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="lg:col-span-7 glass-card p-6 sm:p-8 rounded-2xl border-slate-800"
+            transition={{ duration: 0.4 }}
+            className="lg:col-span-7 hud-panel hud-corners p-6 sm:p-8 rounded-xl"
           >
-            <div className="flex items-center gap-3 mb-6">
-              <div className="p-2.5 rounded-xl bg-sky-500/10 text-sky-400">
+            <div className="flex items-center gap-3 mb-6 pb-4 border-b border-white/10">
+              <div className="p-2.5 rounded-lg bg-black/60 border border-white/15 pip-text-accent">
                 <MessageSquare className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-xl font-bold text-white">Send a Message</h3>
-                <p className="text-xs text-slate-400">Directly reach out regarding job opportunities or inquiries</p>
+                <h3 className="text-lg font-bold text-white">Send Transmission</h3>
+                <p className="text-xs font-mono-tech text-slate-400">
+                  OPPORTUNITIES // PRODUCT_INQUIRIES // OSS_COLLAB
+                </p>
               </div>
             </div>
 
             {submitted ? (
-              <div className="bg-emerald-950/60 border border-emerald-500/40 p-6 rounded-xl text-center space-y-2">
-                <CheckCircle2 className="w-10 h-10 text-emerald-400 mx-auto" />
-                <h4 className="text-lg font-bold text-white">Message Sent Successfully!</h4>
+              <div className="bg-black/60 border border-white/20 p-6 rounded-xl text-center space-y-2">
+                <CheckCircle2 className="w-10 h-10 pip-text-accent mx-auto" />
+                <h4 className="text-lg font-mono-tech font-bold text-white">
+                  TRANSMISSION_CONFIRMED
+                </h4>
                 <p className="text-xs text-slate-300">
-                  Thank you for reaching out, Kaustubh will respond to your email promptly.
+                  Thank you for reaching out. Kaustubh will respond to your message promptly.
                 </p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-medium text-slate-300 mb-1.5">Your Name *</label>
+                    <label className="block text-[11px] font-mono-tech uppercase text-slate-400 mb-1.5">
+                      YOUR_NAME *
+                    </label>
                     <input
                       type="text"
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="e.g. Sarah Jenkins"
-                      className="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm focus:outline-none focus:border-sky-500 transition-colors"
+                      placeholder="e.g. Alex Mercer"
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-black/60 border border-white/15 text-white text-sm font-mono-tech focus:outline-none focus:border-white/40 transition-colors"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-slate-300 mb-1.5">Your Email *</label>
+                    <label className="block text-[11px] font-mono-tech uppercase text-slate-400 mb-1.5">
+                      YOUR_EMAIL *
+                    </label>
                     <input
                       type="email"
                       required
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="e.g. sarah@company.com"
-                      className="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm focus:outline-none focus:border-sky-500 transition-colors"
+                      placeholder="e.g. alex@company.com"
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-black/60 border border-white/15 text-white text-sm font-mono-tech focus:outline-none focus:border-white/40 transition-colors"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">Subject</label>
+                  <label className="block text-[11px] font-mono-tech uppercase text-slate-400 mb-1.5">
+                    SUBJECT
+                  </label>
                   <input
                     type="text"
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    placeholder="e.g. Opportunity Discussion / Project Inquiry"
-                    className="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm focus:outline-none focus:border-sky-500 transition-colors"
+                    placeholder="e.g. Role Discussion / Product License / OSS"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-black/60 border border-white/15 text-white text-sm font-mono-tech focus:outline-none focus:border-white/40 transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">Message *</label>
+                  <label className="block text-[11px] font-mono-tech uppercase text-slate-400 mb-1.5">
+                    MESSAGE *
+                  </label>
                   <textarea
                     required
                     rows={4}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Write your message here..."
-                    className="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm focus:outline-none focus:border-sky-500 transition-colors resize-none"
+                    placeholder="Write your transmission..."
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-black/60 border border-white/15 text-white text-sm font-mono-tech focus:outline-none focus:border-white/40 transition-colors resize-none"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-semibold text-sm text-white shadow-lg transition-all bg-gradient-to-r from-sky-600 to-teal-600 hover:from-sky-500 hover:to-teal-500 shadow-sky-500/20"
+                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-lg font-mono-tech font-bold text-xs uppercase tracking-wider pip-btn-primary transition-all"
                 >
                   <Send className="w-4 h-4" />
-                  <span>Send Message</span>
+                  <span>Transmit Message</span>
                 </button>
               </form>
             )}
@@ -201,4 +221,3 @@ export const ContactSection: React.FC = () => {
     </section>
   );
 };
-
