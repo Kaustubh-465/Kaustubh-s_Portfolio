@@ -19,14 +19,14 @@ export const ProjectsSection: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded text-[11px] font-mono-tech uppercase tracking-widest pip-badge mb-3">
-            <span>MODULE 05 // DEPLOYED SYSTEMS &amp; DATA BUILDS</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded text-xs font-mono-tech pip-badge mb-3">
+            <span>05 · Portfolio Showcase</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
             Featured <span className="gradient-text">Projects</span>
           </h2>
-          <p className="text-sm text-slate-400 mt-2 max-w-2xl">
-            Production case studies spanning Supply Chain Analytics, Power BI, E-Commerce Market Intelligence, Local RAG Chatbots, and Systems Engineering.
+          <p className="text-sm text-slate-300 mt-2 max-w-2xl">
+            Real-world projects spanning Supply Chain Analytics, Power BI, E-Commerce Dashboards, Local AI Chatbots, and Software Engineering.
           </p>
         </div>
 
@@ -35,35 +35,35 @@ export const ProjectsSection: React.FC = () => {
           <button
             type="button"
             onClick={() => setFilter('all')}
-            className={`px-4 py-2 rounded-md text-xs font-mono-tech font-semibold border transition-all ${
+            className={`px-4 py-2 rounded-md text-xs font-medium border transition-all ${
               filter === 'all'
                 ? 'pip-badge shadow-sm'
-                : 'bg-black/40 border-white/10 text-slate-400 hover:text-white hover:border-white/25'
+                : 'bg-black/40 border-white/10 text-slate-300 hover:text-white hover:border-white/25'
             }`}
           >
-            ALL_BUILDS [{projects.length}]
+            All Projects ({projects.length})
           </button>
           <button
             type="button"
             onClick={() => setFilter('data')}
-            className={`px-4 py-2 rounded-md text-xs font-mono-tech font-semibold border transition-all ${
+            className={`px-4 py-2 rounded-md text-xs font-medium border transition-all ${
               filter === 'data'
                 ? 'pip-badge shadow-sm'
-                : 'bg-black/40 border-white/10 text-slate-400 hover:text-white hover:border-white/25'
+                : 'bg-black/40 border-white/10 text-slate-300 hover:text-white hover:border-white/25'
             }`}
           >
-            DATA_&_BI [{projects.filter((p) => p.category === 'data').length}]
+            Data Analytics ({projects.filter((p) => p.category === 'data').length})
           </button>
           <button
             type="button"
             onClick={() => setFilter('swe')}
-            className={`px-4 py-2 rounded-md text-xs font-mono-tech font-semibold border transition-all ${
+            className={`px-4 py-2 rounded-md text-xs font-medium border transition-all ${
               filter === 'swe'
                 ? 'pip-badge shadow-sm'
-                : 'bg-black/40 border-white/10 text-slate-400 hover:text-white hover:border-white/25'
+                : 'bg-black/40 border-white/10 text-slate-300 hover:text-white hover:border-white/25'
             }`}
           >
-            SWE_&_AI [{projects.filter((p) => p.category === 'swe').length}]
+            Software &amp; AI ({projects.filter((p) => p.category === 'swe').length})
           </button>
         </div>
 
@@ -87,15 +87,15 @@ export const ProjectsSection: React.FC = () => {
                       <div className="p-2 rounded-lg bg-black/60 border border-white/10 pip-text-accent">
                         <FolderGit2 className="w-4 h-4" />
                       </div>
-                      <span className="text-[11px] font-mono-tech uppercase text-slate-400">
-                        {project.category === 'data' ? 'DATA_NODE' : 'SYS_NODE'}
+                      <span className="text-xs font-medium text-slate-300">
+                        {project.category === 'data' ? 'Data Analytics' : 'Software & AI'}
                       </span>
                     </div>
 
                     {project.featured && (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-mono-tech uppercase font-bold px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/40">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/40">
                         <Sparkles className="w-3 h-3" />
-                        FEATURED
+                        Featured
                       </span>
                     )}
                   </div>
@@ -104,7 +104,7 @@ export const ProjectsSection: React.FC = () => {
                   <h3 className="text-lg font-bold text-white mb-2 group-hover:pip-text-accent transition-colors">
                     {project.title}
                   </h3>
-                  <p className="text-xs text-slate-300 mb-4 leading-relaxed">
+                  <p className="text-xs text-slate-200 mb-4 leading-relaxed">
                     {project.description}
                   </p>
 
@@ -112,7 +112,7 @@ export const ProjectsSection: React.FC = () => {
                   <ul className="space-y-1.5 mb-5">
                     {project.highlights.map((h, i) => (
                       <li key={i} className="flex items-start gap-2 text-xs text-slate-400">
-                        <span className="font-mono-tech pip-text-accent mt-0.5">&gt;</span>
+                        <span className="pip-text-accent mt-0.5">•</span>
                         <span>{h}</span>
                       </li>
                     ))}
@@ -138,7 +138,7 @@ export const ProjectsSection: React.FC = () => {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg pip-btn-primary text-xs font-mono-tech font-bold uppercase transition-all"
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg pip-btn-primary text-xs font-semibold transition-all"
                       >
                         <span>Live Demo</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
@@ -149,10 +149,10 @@ export const ProjectsSection: React.FC = () => {
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-black/60 hover:bg-black text-slate-200 border border-white/15 hover:border-white/35 text-xs font-mono-tech font-semibold transition-colors"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-black/60 hover:bg-black text-slate-200 border border-white/15 hover:border-white/35 text-xs font-medium transition-colors"
                     >
                       <Github className="w-3.5 h-3.5 pip-text-accent" />
-                      <span>Repository</span>
+                      <span>View Code</span>
                     </a>
                   </div>
                 </div>

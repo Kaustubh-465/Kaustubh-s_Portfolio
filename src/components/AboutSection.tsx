@@ -13,11 +13,11 @@ export const AboutSection: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded text-[11px] font-mono-tech uppercase tracking-widest pip-badge mb-3">
-            <span>MODULE 01 // PERSONNEL DOSSIER</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded text-xs font-mono-tech pip-badge mb-3">
+            <span>01 · Background &amp; Education</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-            Operator <span className="gradient-text">Profile</span>
+            About <span className="gradient-text">Me</span>
           </h2>
         </div>
 
@@ -37,8 +37,8 @@ export const AboutSection: React.FC = () => {
                 </div>
                 <div>
                   <h3 className="text-xl font-bold text-white">{personalInfo.title}</h3>
-                  <p className="text-xs font-mono-tech text-slate-400">
-                    B.Tech Computer Science &amp; Engineering // {personalInfo.brand}
+                  <p className="text-xs text-slate-400">
+                    B.Tech Computer Science &amp; Engineering Student • {personalInfo.brand}
                   </p>
                 </div>
               </div>
@@ -50,19 +50,19 @@ export const AboutSection: React.FC = () => {
 
             <div className="pt-5 border-t border-white/10 grid grid-cols-2 sm:grid-cols-3 gap-3.5">
               <div className="bg-black/50 p-4 rounded-lg border border-white/10">
-                <p className="text-[10px] font-mono-tech text-slate-400 uppercase">CORE_FOCUS</p>
+                <p className="text-xs text-slate-400">Core Focus</p>
                 <p className="text-sm font-bold text-white mt-1">Analytics &amp; Systems</p>
               </div>
 
               <div className="bg-black/50 p-4 rounded-lg border border-white/10">
-                <p className="text-[10px] font-mono-tech text-slate-400 uppercase">B.TECH_CGPA</p>
+                <p className="text-xs text-slate-400">B.Tech CGPA</p>
                 <p className="text-sm font-mono-tech font-bold pip-text-accent mt-1">
                   7.34 / 10.0
                 </p>
               </div>
 
               <div className="bg-black/50 p-4 rounded-lg border border-white/10 col-span-2 sm:col-span-1">
-                <p className="text-[10px] font-mono-tech text-slate-400 uppercase">BASE_NODE</p>
+                <p className="text-xs text-slate-400">Location</p>
                 <p className="text-sm font-bold text-white mt-1">Kolhapur, MH</p>
               </div>
             </div>
@@ -82,10 +82,8 @@ export const AboutSection: React.FC = () => {
                   <GraduationCap className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-white">Academic Specs</h3>
-                  <p className="text-xs font-mono-tech text-slate-400">
-                    UNIVERSITY_&_BOARD_RECORDS
-                  </p>
+                  <h3 className="text-xl font-bold text-white">Education</h3>
+                  <p className="text-xs text-slate-400">University &amp; Academic Records</p>
                 </div>
               </div>
 
@@ -111,15 +109,15 @@ export const AboutSection: React.FC = () => {
               </div>
 
               <div>
-                <div className="flex items-center gap-2 mb-3 text-[11px] font-mono-tech font-semibold uppercase tracking-wider text-slate-400">
+                <div className="flex items-center gap-2 mb-3 text-xs font-semibold text-slate-300">
                   <BookOpen className="w-3.5 h-3.5 pip-text-accent" />
-                  <span>CORE_COURSEWORK</span>
+                  <span>Key Coursework</span>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {edu.coursework?.map((course) => (
                     <span
                       key={course}
-                      className="px-2.5 py-1 rounded bg-black/50 text-xs font-mono-tech text-slate-300 border border-white/10"
+                      className="px-2.5 py-1 rounded bg-black/50 text-xs text-slate-300 border border-white/10"
                     >
                       {course}
                     </span>
@@ -128,9 +126,9 @@ export const AboutSection: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-6 pt-4 border-t border-white/10 flex items-center gap-2 text-xs font-mono-tech text-slate-300">
+            <div className="mt-6 pt-4 border-t border-white/10 flex items-center gap-2 text-xs text-slate-300">
               <ShieldCheck className="w-4 h-4 pip-text-accent shrink-0" />
-              <span>AVAILABLE FOR DATA ANALYST, SWE &amp; PRODUCT BUILDS</span>
+              <span>Available for Data Analyst &amp; Software Engineering roles</span>
             </div>
           </motion.div>
         </div>

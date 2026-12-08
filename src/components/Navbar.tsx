@@ -1,20 +1,20 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Terminal, Radio, Monitor } from 'lucide-react';
+import { Menu, X, Terminal, Monitor } from 'lucide-react';
 import { usePipTheme } from '../context/ThemeContext';
 import { PhosphorTheme } from '../types';
 import { CommandTerminal } from './CommandTerminal';
 
 const navLinks = [
-  { code: 'STAT', name: 'About', href: '#about', id: 'about' },
-  { code: 'PERKS', name: 'Skills', href: '#skills', id: 'skills' },
-  { code: 'STORE', name: 'Products', href: '#products', id: 'products' },
-  { code: 'OSS', name: 'Open Source', href: '#opensource', id: 'opensource' },
-  { code: 'DATA', name: 'Projects', href: '#projects', id: 'projects' },
-  { code: 'LOGS', name: 'Experience', href: '#experience', id: 'experience' },
-  { code: 'DOCS', name: 'Resumes', href: '#resumes', id: 'resumes' },
-  { code: 'COMMS', name: 'Contact', href: '#contact', id: 'contact' },
+  { name: 'About', href: '#about', id: 'about' },
+  { name: 'Skills', href: '#skills', id: 'skills' },
+  { name: 'Products', href: '#products', id: 'products' },
+  { name: 'Open Source', href: '#opensource', id: 'opensource' },
+  { name: 'Projects', href: '#projects', id: 'projects' },
+  { name: 'Experience', href: '#experience', id: 'experience' },
+  { name: 'Resumes', href: '#resumes', id: 'resumes' },
+  { name: 'Contact', href: '#contact', id: 'contact' },
 ];
 
 export const Navbar: React.FC = () => {
@@ -54,9 +54,9 @@ export const Navbar: React.FC = () => {
   }, []);
 
   const phosphorOptions: { id: PhosphorTheme; label: string; dotClass: string }[] = [
-    { id: 'green', label: 'GRN', dotClass: 'bg-emerald-400' },
-    { id: 'amber', label: 'AMB', dotClass: 'bg-amber-400' },
-    { id: 'cyan', label: 'CYN', dotClass: 'bg-cyan-400' },
+    { id: 'green', label: 'Green', dotClass: 'bg-emerald-400' },
+    { id: 'amber', label: 'Amber', dotClass: 'bg-amber-400' },
+    { id: 'cyan', label: 'Cyan', dotClass: 'bg-cyan-400' },
   ];
 
   return (
@@ -68,7 +68,6 @@ export const Navbar: React.FC = () => {
             : 'bg-black/60 backdrop-blur-sm border-white/10 py-3.5'
         }`}
       >
-        {/* Top Micro Telemetry Strip */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
           {/* Brand / Logo: KD.dev */}
           <a href="#" className="flex items-center gap-2.5 group shrink-0">
@@ -82,13 +81,13 @@ export const Navbar: React.FC = () => {
                 </span>
                 <span className="w-2 h-2 rounded-full bg-current pip-text-accent animate-pulse" />
               </div>
-              <span className="text-[10px] font-mono-tech text-slate-400 hidden sm:block leading-none">
-                PIP-DECK // v2.6
+              <span className="text-[10px] text-slate-400 hidden sm:block leading-none">
+                Kaustubh Divekar
               </span>
             </div>
           </a>
 
-          {/* Desktop Pip-Boy Segmented Navigation Tabs */}
+          {/* Desktop Navigation Links */}
           <nav className="hidden xl:flex items-center gap-1 bg-black/60 border border-white/10 rounded-lg p-1">
             {navLinks.map((link) => {
               const isActive = activeSection === link.id;
@@ -96,13 +95,13 @@ export const Navbar: React.FC = () => {
                 <a
                   key={link.id}
                   href={link.href}
-                  className={`px-2.5 py-1.5 rounded text-[11px] font-mono-tech font-semibold transition-all flex items-center gap-1.5 ${
+                  className={`px-3 py-1.5 rounded text-xs font-medium transition-all ${
                     isActive
                       ? 'pip-badge shadow-sm'
-                      : 'text-slate-400 hover:text-white hover:bg-white/5'
+                      : 'text-slate-300 hover:text-white hover:bg-white/5'
                   }`}
                 >
-                  <span className="opacity-70">{link.code}</span>
+                  {link.name}
                 </a>
               );
             })}
@@ -114,66 +113,63 @@ export const Navbar: React.FC = () => {
               <a
                 key={link.id}
                 href={link.href}
-                className={`px-2 py-1 rounded text-[11px] font-mono-tech font-semibold transition-all ${
+                className={`px-2.5 py-1 rounded text-xs font-medium transition-all ${
                   activeSection === link.id
                     ? 'pip-badge'
-                    : 'text-slate-400 hover:text-white'
+                    : 'text-slate-300 hover:text-white'
                 }`}
               >
-                {link.code}
+                {link.name}
               </a>
             ))}
           </nav>
 
-          {/* Hardware Controls: Phosphor Dial, CRT Toggle, Command Console */}
+          {/* Display Controls: Screen Color, Scanlines, Quick Menu */}
           <div className="hidden md:flex items-center gap-2 shrink-0">
-            {/* Phosphor Color Switcher */}
             <div
               className="flex items-center gap-1 bg-black/70 border border-white/10 rounded-lg p-1"
-              title="Switch CRT Phosphor Mode"
+              title="Switch display color"
             >
               {phosphorOptions.map((opt) => (
                 <button
                   key={opt.id}
                   type="button"
                   onClick={() => setPhosphor(opt.id)}
-                  className={`px-2 py-1 rounded text-[10px] font-mono-tech font-bold flex items-center gap-1 transition-all ${
+                  className={`px-2 py-1 rounded text-[11px] font-medium flex items-center gap-1.5 transition-all ${
                     phosphor === opt.id
                       ? 'bg-white/15 text-white border border-white/20'
                       : 'text-slate-400 hover:text-white'
                   }`}
+                  aria-label={`${opt.label} display theme`}
                 >
-                  <span className={`w-1.5 h-1.5 rounded-full ${opt.dotClass}`} />
-                  <span>{opt.label}</span>
+                  <span className={`w-2 h-2 rounded-full ${opt.dotClass}`} />
+                  <span className="hidden 2xl:inline">{opt.label}</span>
                 </button>
               ))}
             </div>
 
-            {/* CRT Scanlines Toggle */}
             <button
               type="button"
               onClick={() => setScanlines(!scanlines)}
-              className={`px-2.5 py-1.5 rounded-lg border text-[10px] font-mono-tech font-bold flex items-center gap-1.5 transition-all ${
+              className={`px-2.5 py-1.5 rounded-lg border text-[11px] font-medium flex items-center gap-1.5 transition-all ${
                 scanlines
                   ? 'pip-badge'
                   : 'bg-black/60 border-white/10 text-slate-400 hover:text-white'
               }`}
-              title="Toggle CRT Scanlines"
+              title="Toggle retro scanlines"
             >
               <Monitor className="w-3.5 h-3.5" />
-              <span>CRT</span>
+              <span>Scanlines</span>
             </button>
 
-            {/* Terminal Launcher */}
             <button
               type="button"
               onClick={() => setTerminalOpen(true)}
-              className="px-3 py-1.5 rounded-lg text-xs font-mono-tech font-bold flex items-center gap-1.5 pip-btn-primary transition-all"
-              title="Open Command Console (Ctrl+K)"
+              className="px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 pip-btn-primary transition-all"
+              title="Quick Jump & Terminal (Ctrl+K)"
             >
               <Terminal className="w-3.5 h-3.5" />
-              <span>CMD</span>
-              <span className="hidden sm:inline text-[10px] opacity-75">⌘K</span>
+              <span>Quick Jump</span>
             </button>
           </div>
 
@@ -183,7 +179,7 @@ export const Navbar: React.FC = () => {
               type="button"
               onClick={() => setTerminalOpen(true)}
               className="p-2 rounded-lg pip-badge"
-              aria-label="Open Terminal"
+              aria-label="Open Quick Jump"
             >
               <Terminal className="w-4 h-4" />
             </button>
@@ -207,14 +203,13 @@ export const Navbar: React.FC = () => {
                   key={link.id}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`px-3 py-2 rounded-lg text-xs font-mono-tech font-semibold border transition-colors flex items-center justify-between ${
+                  className={`px-3 py-2 rounded-lg text-xs font-medium border transition-colors ${
                     activeSection === link.id
                       ? 'pip-badge'
                       : 'bg-black/60 border-white/10 text-slate-300'
                   }`}
                 >
-                  <span>{link.name}</span>
-                  <span className="text-[10px] opacity-65">{link.code}</span>
+                  {link.name}
                 </a>
               ))}
             </nav>
@@ -226,13 +221,14 @@ export const Navbar: React.FC = () => {
                     key={opt.id}
                     type="button"
                     onClick={() => setPhosphor(opt.id)}
-                    className={`px-2.5 py-1.5 rounded text-[10px] font-mono-tech font-bold border ${
+                    className={`px-2.5 py-1.5 rounded text-[11px] font-medium border flex items-center gap-1.5 ${
                       phosphor === opt.id
                         ? 'pip-badge'
                         : 'bg-black/60 border-white/10 text-slate-400'
                     }`}
                   >
-                    {opt.label}
+                    <span className={`w-2 h-2 rounded-full ${opt.dotClass}`} />
+                    <span>{opt.label}</span>
                   </button>
                 ))}
               </div>
@@ -240,12 +236,12 @@ export const Navbar: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setScanlines(!scanlines)}
-                className={`px-3 py-1.5 rounded text-[10px] font-mono-tech font-bold border flex items-center gap-1 ${
+                className={`px-3 py-1.5 rounded text-[11px] font-medium border flex items-center gap-1.5 ${
                   scanlines ? 'pip-badge' : 'bg-black/60 border-white/10 text-slate-400'
                 }`}
               >
-                <Radio className="w-3 h-3" />
-                <span>CRT: {scanlines ? 'ON' : 'OFF'}</span>
+                <Monitor className="w-3 h-3" />
+                <span>Scanlines: {scanlines ? 'On' : 'Off'}</span>
               </button>
             </div>
           </div>

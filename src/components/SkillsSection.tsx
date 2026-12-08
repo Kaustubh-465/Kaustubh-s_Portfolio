@@ -26,14 +26,14 @@ export const SkillsSection: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded text-[11px] font-mono-tech uppercase tracking-widest pip-badge mb-3">
-            <span>MODULE 02 // S.P.E.C.I.A.L. CAPABILITY MATRIX</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded text-xs font-mono-tech pip-badge mb-3">
+            <span>02 · Technical Stack</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-            Technical <span className="gradient-text">Proficiencies</span>
+            Skills &amp; <span className="gradient-text">Tools</span>
           </h2>
-          <p className="text-sm text-slate-400 mt-2 max-w-2xl">
-            Core competencies spanning Data Analytics, Power BI, SQL, Python, Local AI/RAG pipelines, and Systems Engineering.
+          <p className="text-sm text-slate-300 mt-2 max-w-2xl">
+            Technologies I use daily across Data Analytics, Power BI, SQL, Python, Local AI/RAG pipelines, and Software Engineering.
           </p>
         </div>
 
@@ -48,21 +48,18 @@ export const SkillsSection: React.FC = () => {
               transition={{ duration: 0.4, delay: idx * 0.08 }}
               className="hud-panel hud-panel-hover hud-corners p-6 rounded-xl"
             >
-              <div className="flex items-center justify-between gap-3 mb-5 pb-3 border-b border-white/10">
-                <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-lg bg-black/60 border border-white/10">
-                    {getCategoryIcon(cat.category)}
-                  </div>
-                  <h3 className="font-bold text-white text-base">{cat.category}</h3>
+              <div className="flex items-center gap-3 mb-5 pb-3 border-b border-white/10">
+                <div className="p-2.5 rounded-lg bg-black/60 border border-white/10">
+                  {getCategoryIcon(cat.category)}
                 </div>
-                <span className="text-[10px] font-mono-tech text-slate-400">{cat.code}</span>
+                <h3 className="font-bold text-white text-base">{cat.category}</h3>
               </div>
 
               <div className="flex flex-wrap gap-2">
                 {cat.skills.map((skill) => (
                   <div
                     key={skill.name}
-                    className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded text-xs font-mono-tech border transition-all ${
+                    className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded text-xs border transition-all ${
                       skill.isPrimary
                         ? 'pip-badge font-semibold'
                         : 'bg-black/50 border-white/10 text-slate-300 hover:border-white/25'

@@ -15,20 +15,20 @@ export const OpenSourceSection: React.FC = () => {
   });
 
   const tabs: { id: OpenSourceCategory; label: string; count: number }[] = [
-    { id: 'all', label: 'ALL_CONTRIB', count: openSourceContributions.length },
+    { id: 'all', label: 'All Contributions', count: openSourceContributions.length },
     {
       id: 'maintained',
-      label: 'MAINTAINED',
+      label: 'Maintained Repos',
       count: openSourceContributions.filter((i) => i.category === 'maintained').length,
     },
     {
       id: 'collaboration',
-      label: 'TEAM_&_PRs',
+      label: 'Team Projects',
       count: openSourceContributions.filter((i) => i.category === 'collaboration').length,
     },
     {
       id: 'tooling',
-      label: 'OPEN_TOOLING',
+      label: 'Open Tools',
       count: openSourceContributions.filter((i) => i.category === 'tooling').length,
     },
   ];
@@ -36,18 +36,18 @@ export const OpenSourceSection: React.FC = () => {
   return (
     <section id="opensource" className="py-20 relative border-t border-white/10 bg-black/25">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header + GitHub Telemetry Strip */}
+        {/* Section Header + GitHub Profile Card */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded text-[11px] font-mono-tech uppercase tracking-widest pip-badge mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded text-xs font-mono-tech pip-badge mb-3">
               <GitPullRequest className="w-3.5 h-3.5" />
-              <span>MODULE 04 // OPEN SOURCE REGISTRY</span>
+              <span>04 · Open Source Work</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
               Open Source <span className="gradient-text">Contributions</span>
             </h2>
-            <p className="text-sm text-slate-400 mt-2 max-w-2xl">
-              Public repositories, collaborative AI builds, and reusable analytics &amp; engineering modules released for the developer community.
+            <p className="text-sm text-slate-300 mt-2 max-w-2xl">
+              Public repositories, collaborative AI apps, and open-source analytics code shared for anyone to use or build upon.
             </p>
           </div>
 
@@ -61,9 +61,7 @@ export const OpenSourceSection: React.FC = () => {
               <Github className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-[10px] font-mono-tech uppercase text-slate-400">
-                GITHUB_HANDLE
-              </div>
+              <div className="text-[11px] text-slate-400">GitHub Profile</div>
               <div className="text-sm font-mono-tech font-bold text-white flex items-center gap-1.5">
                 <span>{personalInfo.handle}</span>
                 <ArrowUpRight className="w-3.5 h-3.5 pip-text-accent" />
@@ -79,13 +77,13 @@ export const OpenSourceSection: React.FC = () => {
               key={tab.id}
               type="button"
               onClick={() => setFilter(tab.id)}
-              className={`px-4 py-2 rounded-md text-xs font-mono-tech font-semibold border transition-all ${
+              className={`px-4 py-2 rounded-md text-xs font-medium border transition-all ${
                 filter === tab.id
                   ? 'pip-badge shadow-sm'
-                  : 'bg-black/40 border-white/10 text-slate-400 hover:text-white hover:border-white/25'
+                  : 'bg-black/40 border-white/10 text-slate-300 hover:text-white hover:border-white/25'
               }`}
             >
-              {tab.label} [{tab.count}]
+              {tab.label} ({tab.count})
             </button>
           ))}
         </div>
@@ -114,38 +112,38 @@ export const OpenSourceSection: React.FC = () => {
                     </div>
 
                     <div className="flex items-center gap-2 shrink-0">
-                      <span className="px-2 py-0.5 rounded text-[10px] font-mono-tech uppercase pip-badge">
+                      <span className="px-2.5 py-0.5 rounded text-[11px] font-medium pip-badge">
                         {item.role}
                       </span>
-                      <span className="px-2 py-0.5 rounded text-[10px] font-mono-tech uppercase bg-black/60 border border-white/10 text-slate-300">
+                      <span className="px-2.5 py-0.5 rounded text-[11px] font-medium bg-black/60 border border-white/10 text-slate-300">
                         {item.status}
                       </span>
                     </div>
                   </div>
 
                   {/* Metadata Line */}
-                  <div className="flex flex-wrap items-center gap-4 text-[11px] font-mono-tech text-slate-400 mb-3">
-                    <span className="inline-flex items-center gap-1">
+                  <div className="flex flex-wrap items-center gap-4 text-xs text-slate-400 mb-3">
+                    <span className="inline-flex items-center gap-1.5">
                       <Code2 className="w-3.5 h-3.5 pip-text-accent" />
                       {item.language}
                     </span>
-                    <span className="inline-flex items-center gap-1">
+                    <span className="inline-flex items-center gap-1.5">
                       <Scale className="w-3.5 h-3.5 pip-text-accent" />
                       {item.license}
                     </span>
                     {item.prOrReleaseLabel && (
-                      <span className="text-slate-300">[{item.prOrReleaseLabel}]</span>
+                      <span className="text-slate-300 font-medium">{item.prOrReleaseLabel}</span>
                     )}
                   </div>
 
                   {/* Summary */}
-                  <p className="text-xs text-slate-300 leading-relaxed mb-4">{item.summary}</p>
+                  <p className="text-xs text-slate-200 leading-relaxed mb-4">{item.summary}</p>
 
                   {/* Contribution Bullets */}
                   <ul className="space-y-1.5 mb-5">
                     {item.contributions.map((line, i) => (
                       <li key={i} className="flex items-start gap-2 text-xs text-slate-400">
-                        <span className="font-mono-tech pip-text-accent mt-0.5">&gt;</span>
+                        <span className="pip-text-accent mt-0.5">•</span>
                         <span>{line}</span>
                       </li>
                     ))}
@@ -169,10 +167,10 @@ export const OpenSourceSection: React.FC = () => {
                     href={item.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-black/60 hover:bg-black border border-white/15 hover:border-white/35 text-xs font-mono-tech font-semibold text-white transition-all"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-black/60 hover:bg-black border border-white/15 hover:border-white/35 text-xs font-medium text-white transition-all"
                   >
                     <Github className="w-3.5 h-3.5 pip-text-accent" />
-                    <span>Inspect Repo</span>
+                    <span>View on GitHub</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
                 </div>

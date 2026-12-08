@@ -56,14 +56,14 @@ export const ContactSection: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded text-[11px] font-mono-tech uppercase tracking-widest pip-badge mb-3">
-            <span>MODULE 08 // COMMS UPLINK</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded text-xs font-mono-tech pip-badge mb-3">
+            <span>08 · Get In Touch</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-            Establish <span className="gradient-text">Contact</span>
+            Contact <span className="gradient-text">Me</span>
           </h2>
-          <p className="text-sm text-slate-400 mt-2 max-w-2xl">
-            Open for Data Analyst &amp; Software Engineering roles, upcoming product access, and open-source collaborations.
+          <p className="text-sm text-slate-300 mt-2 max-w-2xl">
+            Reach out for Data Analyst or Software Engineering opportunities, product early access, or open-source collaborations.
           </p>
         </div>
 
@@ -81,9 +81,7 @@ export const ContactSection: React.FC = () => {
                 <Mail className="w-5 h-5" />
               </div>
               <div className="min-w-0">
-                <h4 className="text-[10px] font-mono-tech font-semibold text-slate-400 uppercase tracking-wider">
-                  DIRECT_EMAIL
-                </h4>
+                <h4 className="text-xs font-medium text-slate-400">Direct Email</h4>
                 <a
                   href={`mailto:${personalInfo.email}`}
                   className="text-sm sm:text-base font-mono-tech font-bold text-white hover:pip-text-accent transition-colors break-all mt-1 block"
@@ -98,9 +96,7 @@ export const ContactSection: React.FC = () => {
                 <Phone className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="text-[10px] font-mono-tech font-semibold text-slate-400 uppercase tracking-wider">
-                  VOICE_/_WHATSAPP
-                </h4>
+                <h4 className="text-xs font-medium text-slate-400">Phone / WhatsApp</h4>
                 <a
                   href={`tel:${personalInfo.phone}`}
                   className="text-sm sm:text-base font-mono-tech font-bold text-white hover:pip-text-accent transition-colors mt-1 block"
@@ -115,9 +111,7 @@ export const ContactSection: React.FC = () => {
                 <Linkedin className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="text-[10px] font-mono-tech font-semibold text-slate-400 uppercase tracking-wider">
-                  LINKEDIN_NODE
-                </h4>
+                <h4 className="text-xs font-medium text-slate-400">LinkedIn</h4>
                 <a
                   href={personalInfo.linkedin}
                   target="_blank"
@@ -134,9 +128,7 @@ export const ContactSection: React.FC = () => {
                 <Github className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="text-[10px] font-mono-tech font-semibold text-slate-400 uppercase tracking-wider">
-                  GITHUB_CODEBASE
-                </h4>
+                <h4 className="text-xs font-medium text-slate-400">GitHub</h4>
                 <a
                   href={personalInfo.github}
                   target="_blank"
@@ -149,7 +141,7 @@ export const ContactSection: React.FC = () => {
             </div>
           </motion.div>
 
-          {/* Right Column: Transmission Form */}
+          {/* Right Column: Message Form */}
           <motion.div
             initial={{ opacity: 0, x: 16 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -162,9 +154,9 @@ export const ContactSection: React.FC = () => {
                 <MessageSquare className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-white">Send Transmission</h3>
-                <p className="text-xs font-mono-tech text-slate-400">
-                  DELIVERED DIRECTLY TO {personalInfo.email}
+                <h3 className="text-lg font-bold text-white">Send a Message</h3>
+                <p className="text-xs text-slate-400">
+                  Messages go directly to {personalInfo.email}
                 </p>
               </div>
             </div>
@@ -172,16 +164,14 @@ export const ContactSection: React.FC = () => {
             {submitted ? (
               <div className="bg-black/60 border border-white/20 p-6 rounded-xl text-center space-y-3">
                 <CheckCircle2 className="w-10 h-10 pip-text-accent mx-auto" />
-                <h4 className="text-lg font-mono-tech font-bold text-white">
-                  TRANSMISSION_DELIVERED
-                </h4>
+                <h4 className="text-lg font-bold text-white">Message Sent!</h4>
                 <p className="text-xs text-slate-300 leading-relaxed">
-                  Your message has been sent to Kaustubh&apos;s inbox ({personalInfo.email}).
+                  Your message has been delivered to Kaustubh&apos;s email ({personalInfo.email}).
                 </p>
                 <button
                   type="button"
                   onClick={() => setSubmitted(false)}
-                  className="px-4 py-2 rounded-lg bg-black/60 border border-white/15 hover:border-white/35 text-xs font-mono-tech text-slate-200"
+                  className="px-4 py-2 rounded-lg bg-black/60 border border-white/15 hover:border-white/35 text-xs text-slate-200"
                 >
                   Send Another Message
                 </button>
@@ -190,8 +180,8 @@ export const ContactSection: React.FC = () => {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[11px] font-mono-tech uppercase text-slate-400 mb-1.5">
-                      YOUR_NAME *
+                    <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                      Your Name *
                     </label>
                     <input
                       type="text"
@@ -199,13 +189,13 @@ export const ContactSection: React.FC = () => {
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="e.g. Alex Mercer"
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-black/60 border border-white/15 text-white text-sm font-mono-tech focus:outline-none focus:border-white/40 transition-colors"
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-black/60 border border-white/15 text-white text-sm focus:outline-none focus:border-white/40 transition-colors"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-mono-tech uppercase text-slate-400 mb-1.5">
-                      YOUR_EMAIL *
+                    <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                      Your Email *
                     </label>
                     <input
                       type="email"
@@ -213,35 +203,35 @@ export const ContactSection: React.FC = () => {
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="e.g. alex@company.com"
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-black/60 border border-white/15 text-white text-sm font-mono-tech focus:outline-none focus:border-white/40 transition-colors"
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-black/60 border border-white/15 text-white text-sm focus:outline-none focus:border-white/40 transition-colors"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-mono-tech uppercase text-slate-400 mb-1.5">
-                    SUBJECT
+                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                    Subject
                   </label>
                   <input
                     type="text"
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    placeholder="e.g. Role Discussion / Product Early Access / OSS"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-black/60 border border-white/15 text-white text-sm font-mono-tech focus:outline-none focus:border-white/40 transition-colors"
+                    placeholder="e.g. Job Opportunity / Product Waitlist / Question"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-black/60 border border-white/15 text-white text-sm focus:outline-none focus:border-white/40 transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-mono-tech uppercase text-slate-400 mb-1.5">
-                    MESSAGE *
+                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                    Message *
                   </label>
                   <textarea
                     required
                     rows={4}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Write your transmission..."
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-black/60 border border-white/15 text-white text-sm font-mono-tech focus:outline-none focus:border-white/40 transition-colors resize-none"
+                    placeholder="Write your message here..."
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-black/60 border border-white/15 text-white text-sm focus:outline-none focus:border-white/40 transition-colors resize-none"
                   />
                 </div>
 
@@ -253,7 +243,7 @@ export const ContactSection: React.FC = () => {
                     </div>
                     <a
                       href={fallbackMailto}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-black/60 border border-white/20 text-white font-mono-tech hover:border-white/40"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-black/60 border border-white/20 text-white hover:border-white/40"
                     >
                       <Mail className="w-3.5 h-3.5" />
                       <span>Open in Email App Instead</span>
@@ -264,17 +254,17 @@ export const ContactSection: React.FC = () => {
                 <button
                   type="submit"
                   disabled={sending}
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-lg font-mono-tech font-bold text-xs uppercase tracking-wider pip-btn-primary transition-all disabled:opacity-60"
+                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-lg font-semibold text-xs sm:text-sm pip-btn-primary transition-all disabled:opacity-60"
                 >
                   {sending ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Transmitting...</span>
+                      <span>Sending Message...</span>
                     </>
                   ) : (
                     <>
                       <Send className="w-4 h-4" />
-                      <span>Transmit Message</span>
+                      <span>Send Message</span>
                     </>
                   )}
                 </button>

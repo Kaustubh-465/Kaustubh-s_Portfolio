@@ -11,8 +11,8 @@ export const ExperienceSection: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded text-[11px] font-mono-tech uppercase tracking-widest pip-badge mb-3">
-            <span>MODULE 06 // MISSION &amp; FIELD LOGS</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded text-xs font-mono-tech pip-badge mb-3">
+            <span>06 · Industry Exposure</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
             Virtual <span className="gradient-text">Experience</span>
@@ -37,7 +37,7 @@ export const ExperienceSection: React.FC = () => {
                   </div>
                   <div>
                     <h3 className="text-xl font-bold text-white">{exp.role}</h3>
-                    <p className="text-sm font-mono-tech font-semibold pip-text-accent mt-0.5">
+                    <p className="text-sm font-semibold pip-text-accent mt-0.5">
                       {exp.company}{' '}
                       {exp.platform && (
                         <span className="text-slate-400 font-normal">({exp.platform})</span>
@@ -53,9 +53,9 @@ export const ExperienceSection: React.FC = () => {
               </div>
 
               <div className="space-y-3">
-                <h4 className="text-[11px] font-mono-tech uppercase tracking-wider font-semibold text-slate-400 flex items-center gap-2">
+                <h4 className="text-xs font-semibold text-slate-300 flex items-center gap-2">
                   <Award className="w-4 h-4 pip-text-accent" />
-                  <span>KEY_DELIVERABLES_&_SCOPE</span>
+                  <span>Key Contributions &amp; Deliverables</span>
                 </h4>
                 <ul className="space-y-2.5 pl-1">
                   {exp.highlights.map((h, i) => (

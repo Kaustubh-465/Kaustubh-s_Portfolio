@@ -13,7 +13,6 @@ import {
   ArrowUpRight,
   X,
   Clock,
-  Terminal,
   Mail,
   Loader2,
   AlertCircle,
@@ -56,7 +55,7 @@ export const ProductsSection: React.FC = () => {
       name: senderName,
       email: buyerEmail.trim(),
       subject: `Early Access Request: ${selectedProduct.title} (${selectedProduct.sku})`,
-      message: `Product: ${selectedProduct.title} (${selectedProduct.sku} / ${selectedProduct.version})\nIntended Use: ${useCase.toUpperCase()}\nRequester Name: ${senderName}\nRequester Email: ${buyerEmail.trim()}\n\nRequested notification & early access when launched.`,
+      message: `Product: ${selectedProduct.title} (${selectedProduct.sku} / ${selectedProduct.version})\nIntended Use: ${useCase === 'personal' ? 'Personal Use' : 'Team / Commercial'}\nRequester Name: ${senderName}\nRequester Email: ${buyerEmail.trim()}\n\nRequested notification & early access when launched.`,
     });
 
     setSubmitting(false);
@@ -70,15 +69,15 @@ export const ProductsSection: React.FC = () => {
 
   const getProductMailto = (product: ProductItem) =>
     buildMailtoHref(
-      `[KD.dev] Early Access Request: ${product.title} (${product.sku})`,
-      `Hi Kaustubh,\n\nPlease notify me when ${product.title} (${product.sku}) launches.\n- Intended Use: ${useCase.toUpperCase()}\n- Name: ${buyerName || 'N/A'}\n- Email: ${buyerEmail || 'N/A'}\n`
+      `[KD.dev] Early Access Request: ${product.title}`,
+      `Hi Kaustubh,\n\nPlease notify me when ${product.title} launches.\n- Intended Use: ${useCase === 'personal' ? 'Personal Use' : 'Team / Commercial'}\n- Name: ${buyerName || 'N/A'}\n- Email: ${buyerEmail || 'N/A'}\n`
     );
 
   const filterTabs: { id: ProductCategory; label: string; count: number }[] = [
-    { id: 'all', label: 'ALL_KITS', count: products.length },
-    { id: 'ai-kits', label: 'AI_&_RAG', count: products.filter((p) => p.category === 'ai-kits').length },
-    { id: 'analytics', label: 'DATA_&_BI', count: products.filter((p) => p.category === 'analytics').length },
-    { id: 'dev-tools', label: 'DEV_TOOLS', count: products.filter((p) => p.category === 'dev-tools').length },
+    { id: 'all', label: 'All Products', count: products.length },
+    { id: 'ai-kits', label: 'AI & Automation', count: products.filter((p) => p.category === 'ai-kits').length },
+    { id: 'analytics', label: 'Data & BI Templates', count: products.filter((p) => p.category === 'analytics').length },
+    { id: 'dev-tools', label: 'Developer Tools', count: products.filter((p) => p.category === 'dev-tools').length },
   ];
 
   return (
@@ -87,21 +86,21 @@ export const ProductsSection: React.FC = () => {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded text-[11px] font-mono-tech uppercase tracking-widest pip-badge mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded text-xs font-mono-tech pip-badge mb-3">
               <ShoppingBag className="w-3.5 h-3.5" />
-              <span>MODULE 03 // DIGITAL ARMORY &amp; PRODUCTS</span>
+              <span>03 · Upcoming Digital Products</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-              Developer <span className="gradient-text">Products</span> &amp; Kits
+              Developer <span className="gradient-text">Products</span> &amp; Templates
             </h2>
-            <p className="text-sm text-slate-400 mt-2 max-w-2xl">
-              Production-tested starter kits, Power BI templates, and CLI utilities currently in pre-launch. Join the early-access list to get notified at release.
+            <p className="text-sm text-slate-300 mt-2 max-w-2xl">
+              Starter kits, Power BI dashboard templates, and developer tools I&apos;m preparing to release. Not launched yet—join the waitlist to get notified when they go live.
             </p>
           </div>
 
-          <div className="hud-panel px-3.5 py-2 rounded-lg inline-flex items-center gap-2 self-start md:self-auto text-[11px] font-mono-tech">
+          <div className="hud-panel px-3.5 py-2 rounded-lg inline-flex items-center gap-2 self-start md:self-auto text-xs">
             <Clock className="w-3.5 h-3.5 pip-text-accent" />
-            <span className="text-slate-300">STATUS: PRE-LAUNCH WAITLIST OPEN</span>
+            <span className="text-slate-200 font-medium">Pre-Launch Waitlist Open</span>
           </div>
         </div>
 
@@ -112,13 +111,13 @@ export const ProductsSection: React.FC = () => {
               key={tab.id}
               type="button"
               onClick={() => setFilter(tab.id)}
-              className={`px-4 py-2 rounded-md text-xs font-mono-tech font-semibold border transition-all ${
+              className={`px-4 py-2 rounded-md text-xs font-medium border transition-all ${
                 filter === tab.id
                   ? 'pip-badge shadow-sm'
-                  : 'bg-black/40 border-white/10 text-slate-400 hover:text-white hover:border-white/25'
+                  : 'bg-black/40 border-white/10 text-slate-300 hover:text-white hover:border-white/25'
               }`}
             >
-              {tab.label} [{tab.count}]
+              {tab.label} ({tab.count})
             </button>
           ))}
         </div>
@@ -137,26 +136,23 @@ export const ProductsSection: React.FC = () => {
                 className="hud-panel hud-panel-hover hud-corners rounded-xl p-6 flex flex-col justify-between group"
               >
                 <div>
-                  {/* Top Telemetry Row */}
+                  {/* Top Row */}
                   <div className="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-white/10">
                     <div className="flex items-center gap-2">
                       <span className="text-[11px] font-mono-tech px-2 py-0.5 rounded bg-black/60 border border-white/10 text-slate-300">
-                        {product.sku}
-                      </span>
-                      <span className="text-[11px] font-mono-tech text-slate-400">
                         {product.version}
                       </span>
                     </div>
 
                     {product.status === 'early-access' ? (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-mono-tech uppercase px-2 py-0.5 rounded pip-badge">
-                        <Sparkles className="w-2.5 h-2.5" />
-                        EARLY_ACCESS
+                      <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-0.5 rounded pip-badge">
+                        <Sparkles className="w-3 h-3" />
+                        Early Access
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-mono-tech uppercase px-2 py-0.5 rounded bg-amber-500/15 border border-amber-400/40 text-amber-300">
-                        <Clock className="w-2.5 h-2.5" />
-                        COMING_SOON
+                      <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/40 text-amber-300">
+                        <Clock className="w-3 h-3" />
+                        Coming Soon
                       </span>
                     )}
                   </div>
@@ -166,7 +162,7 @@ export const ProductsSection: React.FC = () => {
                     {product.title}
                   </h3>
 
-                  <p className="text-xs font-medium text-slate-300 mb-3 leading-relaxed">
+                  <p className="text-xs font-medium text-slate-200 mb-3 leading-relaxed">
                     {product.tagline}
                   </p>
                   <p className="text-xs text-slate-400 mb-5 leading-relaxed">
@@ -175,9 +171,9 @@ export const ProductsSection: React.FC = () => {
 
                   {/* Deliverables */}
                   <div className="bg-black/40 border border-white/10 rounded-lg p-3.5 mb-5">
-                    <div className="text-[10px] font-mono-tech uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
+                    <div className="text-[11px] font-semibold text-slate-300 mb-2 flex items-center gap-1.5">
                       <PackageCheck className="w-3.5 h-3.5 pip-text-accent" />
-                      <span>PLANNED_PACKAGE_CONTENTS</span>
+                      <span>What&apos;s Included</span>
                     </div>
                     <ul className="space-y-1.5">
                       {product.deliverables.map((item, idx) => (
@@ -207,10 +203,10 @@ export const ProductsSection: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => openModal(product)}
-                      className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-xs font-mono-tech font-bold uppercase tracking-wide pip-btn-primary transition-all"
+                      className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-xs font-semibold pip-btn-primary transition-all"
                     >
                       <Mail className="w-3.5 h-3.5" />
-                      <span>Request Early Access</span>
+                      <span>Join Waitlist / Early Access</span>
                     </button>
 
                     {product.demoUrl && (
@@ -218,7 +214,7 @@ export const ProductsSection: React.FC = () => {
                         href={product.demoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-1 py-2.5 px-3 rounded-lg bg-black/60 hover:bg-black border border-white/15 text-xs font-mono-tech text-slate-200 transition-colors"
+                        className="inline-flex items-center justify-center gap-1 py-2.5 px-3 rounded-lg bg-black/60 hover:bg-black border border-white/15 text-xs font-medium text-slate-200 transition-colors"
                       >
                         <span>Demo</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
@@ -252,9 +248,8 @@ export const ProductsSection: React.FC = () => {
               {/* Modal Header */}
               <div className="flex items-start justify-between gap-4 pb-4 mb-5 border-b border-white/10">
                 <div>
-                  <div className="flex items-center gap-2 text-[11px] font-mono-tech pip-text-accent mb-1">
-                    <Terminal className="w-3.5 h-3.5" />
-                    <span>EARLY_ACCESS_WAITLIST // {selectedProduct.sku}</span>
+                  <div className="text-xs font-medium pip-text-accent mb-1">
+                    Early Access Waitlist
                   </div>
                   <h3 className="text-xl font-bold text-white">{selectedProduct.title}</h3>
                 </div>
@@ -270,8 +265,8 @@ export const ProductsSection: React.FC = () => {
 
               {/* Intended Use Selector */}
               <div className="mb-5">
-                <label className="block text-[11px] font-mono-tech uppercase text-slate-400 mb-2">
-                  INTENDED_USE
+                <label className="block text-xs font-medium text-slate-300 mb-2">
+                  How do you plan to use this?
                 </label>
                 <div className="grid grid-cols-2 gap-3">
                   <button
@@ -283,8 +278,8 @@ export const ProductsSection: React.FC = () => {
                         : 'bg-black/40 border-white/10 text-slate-300 hover:border-white/25'
                     }`}
                   >
-                    <div className="text-xs font-mono-tech font-bold">PERSONAL</div>
-                    <div className="text-[11px] opacity-80 mt-0.5">Solo projects &amp; learning</div>
+                    <div className="text-xs font-semibold">Personal Projects</div>
+                    <div className="text-[11px] opacity-80 mt-0.5">Solo use &amp; learning</div>
                   </button>
 
                   <button
@@ -296,41 +291,40 @@ export const ProductsSection: React.FC = () => {
                         : 'bg-black/40 border-white/10 text-slate-300 hover:border-white/25'
                     }`}
                   >
-                    <div className="text-xs font-mono-tech font-bold">TEAM / COMMERCIAL</div>
-                    <div className="text-[11px] opacity-80 mt-0.5">Production or client work</div>
+                    <div className="text-xs font-semibold">Team or Client Work</div>
+                    <div className="text-[11px] opacity-80 mt-0.5">Commercial / production</div>
                   </button>
                 </div>
               </div>
 
               {waitlistRef ? (
                 <div className="p-5 rounded-lg bg-black/60 border border-white/15 space-y-3 text-center">
-                  <div className="inline-flex items-center gap-1.5 text-xs font-mono-tech pip-badge px-2.5 py-1 rounded">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-semibold pip-badge px-3 py-1 rounded">
                     <Check className="w-3.5 h-3.5" />
-                    <span>WAITLIST_LOGGED // {waitlistRef}</span>
+                    <span>Request Sent ({waitlistRef})</span>
                   </div>
                   <p className="text-xs text-slate-300 leading-relaxed">
-                    Your early-access request has been sent to Kaustubh. You will receive an update at{' '}
-                    <span className="pip-text-accent font-mono-tech">{buyerEmail}</span> when{' '}
-                    {selectedProduct.sku} launches.
+                    Thanks! Kaustubh received your request and will notify{' '}
+                    <span className="pip-text-accent font-mono-tech">{buyerEmail}</span> as soon as this product launches.
                   </p>
                 </div>
               ) : (
                 <form onSubmit={handleWaitlistSubmit} className="space-y-4">
                   <div>
-                    <label className="block text-[11px] font-mono-tech uppercase text-slate-400 mb-1.5">
-                      YOUR_NAME
+                    <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                      Your Name
                     </label>
                     <input
                       type="text"
                       value={buyerName}
                       onChange={(e) => setBuyerName(e.target.value)}
                       placeholder="e.g. Alex Mercer"
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-black/60 border border-white/15 text-sm text-white font-mono-tech focus:outline-none focus:border-white/40"
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-black/60 border border-white/15 text-sm text-white focus:outline-none focus:border-white/40"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-mono-tech uppercase text-slate-400 mb-1.5">
-                      NOTIFICATION_EMAIL *
+                    <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                      Your Email *
                     </label>
                     <input
                       type="email"
@@ -338,7 +332,7 @@ export const ProductsSection: React.FC = () => {
                       value={buyerEmail}
                       onChange={(e) => setBuyerEmail(e.target.value)}
                       placeholder="you@domain.com"
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-black/60 border border-white/15 text-sm text-white font-mono-tech focus:outline-none focus:border-white/40"
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-black/60 border border-white/15 text-sm text-white focus:outline-none focus:border-white/40"
                     />
                   </div>
 
@@ -353,7 +347,7 @@ export const ProductsSection: React.FC = () => {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-xs font-mono-tech font-bold uppercase pip-btn-primary disabled:opacity-60"
+                      className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-xs font-semibold pip-btn-primary disabled:opacity-60"
                     >
                       {submitting ? (
                         <>
@@ -369,7 +363,7 @@ export const ProductsSection: React.FC = () => {
                     </button>
                     <a
                       href={getProductMailto(selectedProduct)}
-                      className="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-black/60 border border-white/15 hover:border-white/35 text-xs font-mono-tech text-slate-200"
+                      className="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-black/60 border border-white/15 hover:border-white/35 text-xs font-medium text-slate-200"
                     >
                       <Mail className="w-3.5 h-3.5" />
                       <span>Email App</span>

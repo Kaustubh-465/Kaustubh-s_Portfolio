@@ -19,22 +19,22 @@ export const Footer: React.FC = () => {
           <div>
             <p className="text-white font-mono-tech font-bold text-sm">
               {personalInfo.brand}{' '}
-              <span className="text-slate-400 font-normal">// {personalInfo.name}</span>
+              <span className="text-slate-400 font-normal">· {personalInfo.name}</span>
             </p>
-            <p className="text-[11px] font-mono-tech text-slate-400">
-              PIP-DECK OS v2.6 • PRODUCTS &amp; OPEN SOURCE HUB
+            <p className="text-[11px] text-slate-400">
+              Portfolio, Upcoming Products &amp; Open Source
             </p>
           </div>
         </div>
 
         {/* Tech Stack Pills */}
-        <div className="flex flex-wrap justify-center items-center gap-2 text-[11px] font-mono-tech">
-          <span>BUILT_WITH:</span>
+        <div className="flex flex-wrap justify-center items-center gap-2 text-[11px]">
+          <span>Built with:</span>
           <span className="px-2 py-0.5 rounded bg-black/60 border border-white/10 text-slate-300">
             Next.js
           </span>
           <span className="px-2 py-0.5 rounded bg-black/60 border border-white/10 text-slate-300">
-            Tailwind
+            Tailwind CSS
           </span>
           <span className="px-2 py-0.5 rounded bg-black/60 border border-white/10 text-slate-300">
             Framer Motion

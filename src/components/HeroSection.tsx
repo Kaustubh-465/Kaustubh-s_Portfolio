@@ -11,18 +11,26 @@ import {
   Mail,
   MapPin,
   Cpu,
-  Terminal,
   ArrowRight,
   Download,
-  Activity,
+  GraduationCap,
+  Layers,
 } from 'lucide-react';
 
 export const HeroSection: React.FC = () => {
-  const telemetryBars = [
-    { label: 'DATA & BI ANALYTICS', code: 'SQL / DAX / EDA', value: 92 },
-    { label: 'AI & LOCAL RAG', code: 'CHROMA / OLLAMA / FASTAPI', value: 90 },
-    { label: 'SYSTEMS & BACKEND', code: 'PYTHON / C++ / DOCKER', value: 88 },
-    { label: 'PRODUCT & OSS SHIPPING', code: 'TEMPLATES / TOOLS / PRs', value: 86 },
+  const focusAreas = [
+    {
+      title: 'Data Analytics & BI',
+      detail: 'Power BI (DAX), SQL, Excel, Python EDA & dashboards',
+    },
+    {
+      title: 'AI & Local RAG Systems',
+      detail: 'FastAPI, ChromaDB, Ollama & multimodal LLM apps',
+    },
+    {
+      title: 'Software & Developer Tools',
+      detail: 'Python, C++, Docker, REST APIs & multithreaded utilities',
+    },
   ];
 
   return (
@@ -34,34 +42,34 @@ export const HeroSection: React.FC = () => {
       />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Top Device Telemetry Bar */}
+        {/* Top Status Strip */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
-          className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-lg hud-panel mb-8 text-[11px] font-mono-tech"
+          className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-lg hud-panel mb-8 text-xs"
         >
           <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 pip-text-accent font-bold">
+            <span className="inline-flex items-center gap-2 pip-text-accent font-semibold">
               <span className="w-2 h-2 rounded-full bg-current animate-pulse" />
-              SYS_STATUS: ONLINE
-            </span>
-            <span className="text-slate-500 hidden sm:inline">|</span>
-            <span className="text-slate-300 flex items-center gap-1">
-              <MapPin className="w-3 h-3 pip-text-accent" />
-              {personalInfo.location}
+              Available for Software Engineer &amp; Data Analyst Roles
             </span>
           </div>
 
-          <div className="flex items-center gap-3 text-slate-400">
-            <span>UNIT: {personalInfo.brand}</span>
-            <span className="hidden sm:inline text-slate-500">|</span>
-            <span className="hidden sm:inline pip-text-accent">B.TECH CSE (2023–2027)</span>
+          <div className="flex flex-wrap items-center gap-4 text-slate-300">
+            <span className="flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5 pip-text-accent" />
+              {personalInfo.location}
+            </span>
+            <span className="hidden sm:flex items-center gap-1.5">
+              <GraduationCap className="w-3.5 h-3.5 pip-text-accent" />
+              B.Tech CSE (2023–2027)
+            </span>
           </div>
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          {/* Left Column: Identity & Mission */}
+          {/* Left Column: Clear Introduction & Actions */}
           <motion.div
             initial={{ opacity: 0, x: -16 }}
             animate={{ opacity: 1, x: 0 }}
@@ -69,17 +77,16 @@ export const HeroSection: React.FC = () => {
             className="lg:col-span-7 space-y-6"
           >
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded text-xs font-mono-tech pip-badge">
-              <Terminal className="w-3.5 h-3.5" />
-              <span>BOOT_SEQUENCE // {personalInfo.brand}</span>
+              <span>{personalInfo.brand} — Portfolio, Products &amp; Open Source</span>
             </div>
 
             <div>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.08]">
-                {personalInfo.name}
+                Hi, I&apos;m {personalInfo.name}
                 <span className="pip-text-accent font-mono-tech pip-cursor ml-1">_</span>
               </h1>
-              <p className="mt-3 text-lg sm:text-2xl font-mono-tech font-semibold pip-glow-text">
-                &gt; {personalInfo.title}
+              <p className="mt-3 text-xl sm:text-2xl font-semibold pip-glow-text">
+                {personalInfo.title}
               </p>
             </div>
 
@@ -87,48 +94,49 @@ export const HeroSection: React.FC = () => {
               {personalInfo.subTitle}
             </p>
 
-            {/* Primary Tactical Action Buttons */}
+            {/* Primary Action Buttons */}
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
-                href="#products"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg font-mono-tech font-bold text-xs uppercase tracking-wide pip-btn-primary transition-all"
+                href="#projects"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg font-semibold text-xs sm:text-sm pip-btn-primary transition-all"
               >
-                <ShoppingBag className="w-4 h-4" />
-                <span>Browse Products</span>
+                <Layers className="w-4 h-4" />
+                <span>View My Projects</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
 
               <a
+                href="#products"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg font-semibold text-xs sm:text-sm bg-black/60 hover:bg-black border border-white/20 hover:border-white/40 text-white transition-all"
+              >
+                <ShoppingBag className="w-4 h-4 pip-text-accent" />
+                <span>Upcoming Products</span>
+              </a>
+
+              <a
                 href="#opensource"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg font-mono-tech font-semibold text-xs uppercase tracking-wide bg-black/60 hover:bg-black border border-white/20 hover:border-white/40 text-white transition-all"
+                className="inline-flex items-center gap-2 px-4 py-3 rounded-lg font-medium text-xs sm:text-sm bg-black/40 hover:bg-black/70 border border-white/10 text-slate-200 hover:text-white transition-all"
               >
                 <GitPullRequest className="w-4 h-4 pip-text-accent" />
                 <span>Open Source</span>
               </a>
 
               <a
-                href="#projects"
-                className="inline-flex items-center gap-2 px-4 py-3 rounded-lg font-mono-tech font-semibold text-xs uppercase tracking-wide bg-black/40 hover:bg-black/70 border border-white/10 text-slate-300 hover:text-white transition-all"
-              >
-                <span>Projects</span>
-              </a>
-
-              <a
                 href="#resumes"
-                className="inline-flex items-center gap-2 px-4 py-3 rounded-lg font-mono-tech font-semibold text-xs uppercase tracking-wide bg-black/40 hover:bg-black/70 border border-white/10 text-slate-300 hover:text-white transition-all"
+                className="inline-flex items-center gap-2 px-4 py-3 rounded-lg font-medium text-xs sm:text-sm bg-black/40 hover:bg-black/70 border border-white/10 text-slate-200 hover:text-white transition-all"
               >
-                <Download className="w-3.5 h-3.5 pip-text-accent" />
-                <span>CV</span>
+                <Download className="w-4 h-4 pip-text-accent" />
+                <span>Resumes</span>
               </a>
             </div>
 
-            {/* Social Uplinks */}
+            {/* Social Links */}
             <div className="flex items-center gap-3 pt-2">
               <a
                 href={personalInfo.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-black/50 border border-white/10 hover:border-white/30 text-xs font-mono-tech text-slate-300 hover:text-white transition-all"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-black/50 border border-white/10 hover:border-white/30 text-xs font-medium text-slate-200 hover:text-white transition-all"
               >
                 <Github className="w-4 h-4 pip-text-accent" />
                 <span>GitHub</span>
@@ -137,22 +145,22 @@ export const HeroSection: React.FC = () => {
                 href={personalInfo.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-black/50 border border-white/10 hover:border-white/30 text-xs font-mono-tech text-slate-300 hover:text-white transition-all"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-black/50 border border-white/10 hover:border-white/30 text-xs font-medium text-slate-200 hover:text-white transition-all"
               >
                 <Linkedin className="w-4 h-4 pip-text-accent" />
                 <span>LinkedIn</span>
               </a>
               <a
                 href={`mailto:${personalInfo.email}`}
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-black/50 border border-white/10 hover:border-white/30 text-xs font-mono-tech text-slate-300 hover:text-white transition-all"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-black/50 border border-white/10 hover:border-white/30 text-xs font-medium text-slate-200 hover:text-white transition-all"
               >
                 <Mail className="w-4 h-4 pip-text-accent" />
-                <span>Email</span>
+                <span>Email Me</span>
               </a>
             </div>
           </motion.div>
 
-          {/* Right Column: Modernized Pip-Boy Diagnostics Panel */}
+          {/* Right Column: Clear "At a Glance" Handheld Device Summary */}
           <motion.div
             initial={{ opacity: 0, x: 16 }}
             animate={{ opacity: 1, x: 0 }}
@@ -165,40 +173,38 @@ export const HeroSection: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <Cpu className="w-4 h-4 pip-text-accent" />
                   <span className="font-mono-tech text-xs font-bold uppercase tracking-wider text-white">
-                    SYSTEM_DIAGNOSTICS
+                    What You&apos;ll Find Here
                   </span>
                 </div>
-                <span className="text-[10px] font-mono-tech px-2 py-0.5 rounded pip-badge flex items-center gap-1">
-                  <Activity className="w-3 h-3" />
-                  LIVE
+                <span className="text-[11px] font-mono-tech px-2 py-0.5 rounded pip-badge">
+                  Overview
                 </span>
               </div>
 
-              {/* Capability Gauges */}
-              <div className="space-y-3.5">
-                {telemetryBars.map((bar) => (
-                  <div key={bar.label} className="space-y-1.5">
-                    <div className="flex items-center justify-between text-[11px] font-mono-tech">
-                      <span className="text-slate-200 font-semibold">{bar.label}</span>
-                      <span className="pip-text-accent">{bar.value}%</span>
-                    </div>
-                    <div className="h-2 rounded-sm bg-black/70 border border-white/10 overflow-hidden p-0.5">
-                      <div
-                        className="h-full rounded-[1px]"
-                        style={{
-                          width: `${bar.value}%`,
-                          background: 'linear-gradient(90deg, var(--pip-accent-dim), var(--pip-accent-bright))',
-                          boxShadow: '0 0 10px rgba(var(--pip-accent-rgb), 0.5)',
-                        }}
-                      />
-                    </div>
-                    <div className="text-[10px] font-mono-tech text-slate-500">{bar.code}</div>
+              {/* Plain-English Focus Areas */}
+              <div className="space-y-3">
+                {focusAreas.map((area) => (
+                  <div
+                    key={area.title}
+                    className="bg-black/50 border border-white/10 rounded-lg p-3.5"
+                  >
+                    <div className="text-sm font-semibold text-white">{area.title}</div>
+                    <div className="text-xs text-slate-400 mt-0.5">{area.detail}</div>
                   </div>
                 ))}
               </div>
 
-              {/* Quick Inventory Counters */}
+              {/* Quick Section Jump Cards */}
               <div className="grid grid-cols-3 gap-2.5 pt-3 border-t border-white/10">
+                <a
+                  href="#projects"
+                  className="bg-black/50 border border-white/10 hover:border-white/30 rounded-lg p-3 text-center transition-colors"
+                >
+                  <div className="text-lg font-mono-tech font-extrabold pip-glow-text">
+                    {projects.length}
+                  </div>
+                  <div className="text-[11px] text-slate-300">Projects</div>
+                </a>
                 <a
                   href="#products"
                   className="bg-black/50 border border-white/10 hover:border-white/30 rounded-lg p-3 text-center transition-colors"
@@ -206,9 +212,7 @@ export const HeroSection: React.FC = () => {
                   <div className="text-lg font-mono-tech font-extrabold pip-glow-text">
                     {products.length}
                   </div>
-                  <div className="text-[10px] font-mono-tech text-slate-400 uppercase">
-                    Products
-                  </div>
+                  <div className="text-[11px] text-slate-300">Products</div>
                 </a>
                 <a
                   href="#opensource"
@@ -217,22 +221,13 @@ export const HeroSection: React.FC = () => {
                   <div className="text-lg font-mono-tech font-extrabold pip-glow-text">
                     {openSourceContributions.length}
                   </div>
-                  <div className="text-[10px] font-mono-tech text-slate-400 uppercase">
-                    OSS Repos
-                  </div>
-                </a>
-                <a
-                  href="#projects"
-                  className="bg-black/50 border border-white/10 hover:border-white/30 rounded-lg p-3 text-center transition-colors"
-                >
-                  <div className="text-lg font-mono-tech font-extrabold pip-glow-text">
-                    {projects.length}
-                  </div>
-                  <div className="text-[10px] font-mono-tech text-slate-400 uppercase">
-                    Builds
-                  </div>
+                  <div className="text-[11px] text-slate-300">Open Source</div>
                 </a>
               </div>
+
+              <p className="text-[11px] text-slate-400 text-center pt-1">
+                Switch screen colors in the top bar, or press <span className="font-mono-tech pip-text-accent">Ctrl+K</span> to jump anywhere.
+              </p>
             </div>
           </motion.div>
         </div>
