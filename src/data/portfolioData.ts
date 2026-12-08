@@ -350,6 +350,17 @@ export const projects: Project[] = [
 
 export const experienceData: ExperienceItem[] = [
   {
+    role: 'Data Visualisation: Empowering Business with Effective Insights',
+    company: 'Tata Consultancy Services (TCS)',
+    platform: 'Forage Virtual Experience',
+    period: 'Aug 2026',
+    highlights: [
+      'Completed a job simulation creating data visualizations for Tata Consultancy Services.',
+      'Prepared questions for a meeting with client senior leadership to define reporting needs.',
+      'Created executive-ready visuals to support data-driven business decision-making.',
+    ],
+  },
+  {
     role: 'Software Engineering Virtual Experience',
     company: 'Electronic Arts (EA)',
     platform: 'Forage',
@@ -364,19 +375,39 @@ export const experienceData: ExperienceItem[] = [
 
 export const resumeFiles: ResumeFile[] = [
   {
+    track: 'data-ai',
+    badge: 'Data & AI Systems',
+    title: 'Data Analytics & AI Systems Resume',
+    filename: 'Kaustubh_Divekar_Data_AI_Resume.html',
+    downloadUrl: '/resumes/Kaustubh_Divekar_Data_AI_Resume.html',
+    summary:
+      'SQL, Power BI/DAX, scikit-learn ML models (R² = 0.94, 99.7% anomaly detection), Doremon Multi-Provider AI Agent, and KrishiRakshak AI.',
+  },
+  {
+    track: 'data',
+    badge: 'Data Analytics',
+    title: 'Data Analyst Resume (TCS Forage)',
+    filename: 'Kaustubh_Divekar_Data_Analyst_Resume.html',
+    downloadUrl: '/resumes/Kaustubh_Divekar_Data_Analyst_Resume.html',
+    summary:
+      'Focused on Exploratory Data Analysis, SQL, Power BI (DAX), Advanced Excel, Streamlit, and Tata Data Visualisation simulation.',
+  },
+  {
+    track: 'gamedev',
+    badge: 'Game Dev (C++ / Unity / Godot)',
+    title: 'Game Developer Intern Resume',
+    filename: 'Kaustubh_Divekar_Game_Developer_Resume.html',
+    downloadUrl: '/resumes/Kaustubh_Divekar_Game_Developer_Resume.html',
+    summary:
+      'Engine systems in C++ (SDL3, Raylib, EnTT ECS) and gameplay prototypes in Unity (C#) & Godot 4 (GDScript), plus NPTEL VR & AI.',
+  },
+  {
     track: 'swe',
+    badge: 'Software & AI',
     title: 'Software Engineer & AI Resume',
     filename: 'Kaustubh_Divekar_Software_Engineer_Resume.html',
     downloadUrl: '/resumes/Kaustubh_Divekar_Software_Engineer_Resume.html',
     summary:
       'Focused on AI Workflows, RAG Pipelines, Python, C++, FastAPI, ChromaDB, and Systems Engineering.',
-  },
-  {
-    track: 'data',
-    title: 'Data Analyst Resume',
-    filename: 'Kaustubh_Divekar_Data_Analyst_Resume.html',
-    downloadUrl: '/resumes/Kaustubh_Divekar_Data_Analyst_Resume.html',
-    summary:
-      'Focused on Exploratory Data Analysis, SQL, Data Visualization, Streamlit, Advanced Excel, and Power BI.',
   },
 ];

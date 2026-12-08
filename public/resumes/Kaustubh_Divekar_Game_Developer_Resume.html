@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kaustubh Divekar - Game Developer Intern Resume</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.48;
+      color: #1e293b;
+      max-width: 820px;
+      margin: 20px auto;
+      padding: 0 0 24px 0;
+      background: #fff;
+    }
+    .banner {
+      background: #0f2537;
+      color: #fff;
+      padding: 20px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      border-radius: 6px;
+      margin-bottom: 18px;
+    }
+    .banner h1 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: 0.8px;
+    }
+    .banner .subtitle {
+      margin-top: 4px;
+      font-size: 13px;
+      color: #93c5fd;
+    }
+    .banner .contact {
+      text-align: right;
+      font-size: 12.5px;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+    .banner a { color: #7dd3fc; text-decoration: none; }
+    .banner a:hover { text-decoration: underline; }
+    .content { padding: 0 20px; }
+    a { color: #0284c7; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h2 {
+      font-size: 14.5px;
+      border-bottom: 2px solid #0f2537;
+      color: #0f2537;
+      padding-bottom: 3px;
+      margin-top: 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    ul { margin: 5px 0 12px 20px; padding: 0; }
+    li { margin-bottom: 3.5px; font-size: 13.5px; }
+    .row-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-weight: bold;
+      font-size: 14px;
+      margin-top: 10px;
+      gap: 12px;
+    }
+    .meta-right {
+      font-weight: normal;
+      font-size: 12.5px;
+      color: #475569;
+      white-space: nowrap;
+    }
+    @media (max-width: 640px) {
+      .banner { flex-direction: column; align-items: flex-start; }
+      .banner .contact { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <div>
+      <h1>KAUSTUBH DIVEKAR</h1>
+      <div class="subtitle">Game Developer Intern &nbsp;|&nbsp; C++ · Unity · Godot</div>
+    </div>
+    <div class="contact">
+      Sangli, Maharashtra, India<br>
+      <a href="mailto:divekarkaustubh492@gmail.com">divekarkaustubh492@gmail.com</a><br>
+      <a href="https://github.com/Kaustubh-465" target="_blank" rel="noopener noreferrer">github.com/Kaustubh-465</a><br>
+      <a href="https://kaustubh-s-portfolio.vercel.app" target="_blank" rel="noopener noreferrer">kaustubh-s-portfolio.vercel.app</a>
+    </div>
+  </div>
+
+  <div class="content">
+    <h2>Objective</h2>
+    <p style="font-size: 13.5px;">Final-year Computer Science student seeking a <strong>6-month Game Developer Internship starting January 2027</strong>. I build engine systems in C++ (SDL3, Raylib, EnTT) and gameplay in Unity and Godot, so I can work both on how a game runs and on how it plays.</p>
+
+    <h2>Technical Skills</h2>
+    <ul>
+      <li><strong>Languages:</strong> C++, C#, GDScript, Python</li>
+      <li><strong>Engines &amp; Libraries:</strong> Unity (2D/3D), Godot 4, SDL3, Raylib, EnTT (entity-component-system)</li>
+      <li><strong>Game Dev Concepts:</strong> Game loop, ECS architecture, 2D/3D rendering, collision, input handling, data-driven design, modding</li>
+      <li><strong>Tools:</strong> Git/GitHub, Linux, Docker, Visual Studio</li>
+    </ul>
+
+    <h2>Game &amp; Engine Projects</h2>
+    <div class="row-header">
+      <span>C++ / SDL3 Engine Prototype</span>
+      <span class="meta-right">C++ · SDL3 · EnTT</span>
+    </div>
+    <ul>
+      <li>Built an engine prototype on SDL3, using EnTT so game logic lives in small components and systems instead of deep class hierarchies.</li>
+      <li>Structured the core of the engine (window, input, timed update loop, 2D rendering) as reusable modules that a game can sit on top of.</li>
+      <li>Chose to build it from scratch to understand what engines like Unity and Godot do under the hood.</li>
+    </ul>
+
+    <div class="row-header">
+      <span>2D Game Engine (in development)</span>
+      <span class="meta-right">C++ · <a href="https://github.com/Kaustubh-465/A-2D-game-engine-in-build" target="_blank" rel="noopener noreferrer">github.com/Kaustubh-465/A-2D-game-engine-in-build</a></span>
+    </div>
+    <ul>
+      <li>Ongoing build of a modular 2D engine in C++, working through rendering, input, asset handling and scene management one system at a time.</li>
+    </ul>
+
+    <div class="row-header">
+      <span>Raylib Game &amp; N-Body Simulator</span>
+      <span class="meta-right">C++ · Raylib · <a href="https://github.com/Kaustubh-465/Raylib-Game" target="_blank" rel="noopener noreferrer">github.com/Kaustubh-465/Raylib-Game</a></span>
+    </div>
+    <ul>
+      <li>Developed a playable game in C++ with Raylib, handling the game loop, player input and on-screen game state.</li>
+      <li>Built a 3D N-body solar system simulator in Raylib; traced a far-clip-plane bug that pushed planets outside the GPU frustum and fixed it.</li>
+    </ul>
+
+    <div class="row-header">
+      <span>Pacman Game (Unity 2D)</span>
+      <span class="meta-right">C# · Unity · <a href="https://github.com/Kaustubh-465/Flappy-Bird" target="_blank" rel="noopener noreferrer">github.com/Kaustubh-465/Flappy-Bird</a></span>
+    </div>
+    <ul>
+      <li>My first Unity 2D project: a Pacman game with C# scripts for player movement, ghosts, pellets and scoring.</li>
+    </ul>
+
+    <div class="row-header">
+      <span>Unity 3D Prototypes</span>
+      <span class="meta-right">C# · Unity</span>
+    </div>
+    <ul>
+      <li>Built 3D gameplay prototypes in Unity with C# scripting, working with scenes, prefabs, physics colliders and player controllers.</li>
+    </ul>
+
+    <div class="row-header">
+      <span>Dynasty &amp; Life Simulation Game (in design)</span>
+      <span class="meta-right">Godot 4 · GDScript</span>
+    </div>
+    <ul>
+      <li>Designing a map-based dynasty simulation that mixes event-driven life progression with generational depth.</li>
+      <li>Strictly data-driven architecture (JSON), layered sprite portraits, and an SVG province map of a fictional continent with 8 provinces across 2 kingdoms.</li>
+    </ul>
+
+    <div class="row-header">
+      <span>C# Game Mods</span>
+      <span class="meta-right">C# · Modding</span>
+    </div>
+    <ul>
+      <li>Wrote C# mods for existing PC games, extending gameplay by working inside code and systems I didn&apos;t write, which taught me to read and debug unfamiliar codebases.</li>
+    </ul>
+
+    <h2>Certification &amp; Leadership</h2>
+    <ul>
+      <li><strong>NPTEL:</strong> Mobile Virtual Reality and AI (IIT Mandi), Aug–Sep 2026</li>
+      <li><strong>Member, T-LUG (TKIET Linux User Group):</strong> conduct student workshops on Linux, Git, and GitHub</li>
+    </ul>
+
+    <h2>Education</h2>
+    <div class="row-header">
+      <span>B.Tech, Computer Science &amp; Engineering, Shivaji University</span>
+      <span class="meta-right">Expected June 2027 · CGPA 7.34</span>
+    </div>
+  </div>
+</body>
+</html>

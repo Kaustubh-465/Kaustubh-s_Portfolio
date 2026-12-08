@@ -89,7 +89,8 @@ export interface ExperienceItem {
 }
 
 export interface ResumeFile {
-  track: 'swe' | 'data';
+  track: 'swe' | 'data' | 'data-ai' | 'gamedev';
+  badge: string;
   title: string;
   filename: string;
   downloadUrl: string;

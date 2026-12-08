@@ -3,9 +3,23 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { resumeFiles } from '../data/portfolioData';
-import { Download, Terminal, BarChart3, Eye } from 'lucide-react';
+import { ResumeFile } from '../types';
+import { Download, Terminal, BarChart3, Gamepad2, Cpu, Eye } from 'lucide-react';
 
 export const ResumesSection: React.FC = () => {
+  const getTrackIcon = (track: ResumeFile['track']) => {
+    switch (track) {
+      case 'swe':
+        return <Terminal className="w-6 h-6" />;
+      case 'gamedev':
+        return <Gamepad2 className="w-6 h-6" />;
+      case 'data-ai':
+        return <Cpu className="w-6 h-6" />;
+      default:
+        return <BarChart3 className="w-6 h-6" />;
+    }
+  };
+
   return (
     <section id="resumes" className="py-20 relative border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -18,12 +32,12 @@ export const ResumesSection: React.FC = () => {
             Download <span className="gradient-text">Resumes</span>
           </h2>
           <p className="text-sm text-slate-300 mt-2 max-w-2xl">
-            Preview or download role-specific resumes tailored for Software Engineering &amp; AI or Data Analyst positions.
+            Preview or download role-specific resumes tailored for Data Analytics, AI Systems, Software Engineering, and Game Development.
           </p>
         </div>
 
-        {/* Dual Resume Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-7 max-w-5xl">
+        {/* Resume Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-7 max-w-6xl">
           {resumeFiles.map((resume) => (
             <motion.div
               key={resume.track}
@@ -36,14 +50,10 @@ export const ResumesSection: React.FC = () => {
               <div>
                 <div className="flex items-center justify-between gap-3 mb-5 pb-4 border-b border-white/10">
                   <div className="p-3 rounded-lg bg-black/60 border border-white/15 pip-text-accent">
-                    {resume.track === 'swe' ? (
-                      <Terminal className="w-6 h-6" />
-                    ) : (
-                      <BarChart3 className="w-6 h-6" />
-                    )}
+                    {getTrackIcon(resume.track)}
                   </div>
                   <span className="text-xs font-medium px-2.5 py-1 rounded pip-badge">
-                    {resume.track === 'swe' ? 'Software & AI' : 'Data Analytics'}
+                    {resume.badge}
                   </span>
                 </div>
 
@@ -56,10 +66,8 @@ export const ResumesSection: React.FC = () => {
                     <span className="font-semibold text-slate-200">Web HTML / Print PDF</span>
                   </div>
                   <div className="flex justify-between text-slate-400">
-                    <span>Target Role:</span>
-                    <span className="font-semibold pip-text-accent">
-                      {resume.track === 'swe' ? 'Software Engineering & AI' : 'Data Analytics'}
-                    </span>
+                    <span>Target Track:</span>
+                    <span className="font-semibold pip-text-accent">{resume.badge}</span>
                   </div>
                 </div>
               </div>
