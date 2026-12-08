@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { ThemeProvider } from '../context/ThemeContext';
+import { Analytics } from '@vercel/analytics/next';
 
 export const viewport = {
   width: 'device-width',
@@ -43,6 +44,7 @@ export default function RootLayout({
       </head>
       <body className="antialiased selection:bg-emerald-500 selection:text-black">
         <ThemeProvider>{children}</ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );
