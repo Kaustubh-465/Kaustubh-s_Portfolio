@@ -108,8 +108,7 @@ export const skillCategories: SkillCategory[] = [
   },
 ];
 
-// Digital Products & Commercial Kits
-// Add your Gumroad / LemonSqueezy / Razorpay / Stripe link to `checkoutUrl` when live.
+// Digital Products (Pre-Launch / Early Access)
 export const products: ProductItem[] = [
   {
     id: 'kd-local-rag-kit',
@@ -119,11 +118,7 @@ export const products: ProductItem[] = [
     tagline: 'Production-ready FastAPI + ChromaDB + Ollama RAG boilerplate with zero cloud lock-in.',
     description:
       'Deploy a private, sub-second document Q&A engine on your own hardware or VPS. Includes modular text-chunking pipelines, ChromaDB vector indexing, streaming FastAPI endpoints, and custom persona prompt templates.',
-    priceUsd: 29,
-    priceInr: 1499,
-    commercialUsd: 79,
-    commercialInr: 4499,
-    status: 'available',
+    status: 'coming-soon',
     version: 'v1.2.0',
     technologies: ['Python', 'FastAPI', 'ChromaDB', 'Ollama', 'Docker'],
     deliverables: [
@@ -132,7 +127,6 @@ export const products: ProductItem[] = [
       'Docker Compose setup for local & self-hosted deployment',
       'Architecture documentation & prompt engineering presets',
     ],
-    checkoutUrl: '',
     featured: true,
   },
   {
@@ -143,11 +137,7 @@ export const products: ProductItem[] = [
     tagline: 'Executive logistics KPI template with MySQL views, DAX measures catalog & synthetic data engine.',
     description:
       'Built from the ground up for operations & analytics teams. Includes a normalized MySQL warehouse schema, analytical SQL views for hub-carrier benchmarking, and a reusable DAX measures catalog for delivery and cost KPIs.',
-    priceUsd: 24,
-    priceInr: 1299,
-    commercialUsd: 69,
-    commercialInr: 3999,
-    status: 'available',
+    status: 'coming-soon',
     version: 'v1.0.4',
     technologies: ['Power BI', 'DAX', 'MySQL', 'Python', 'Excel'],
     deliverables: [
@@ -156,7 +146,6 @@ export const products: ProductItem[] = [
       'MySQL schema, analytical views & Python synthetic data generator',
       'KPI dictionary & customization guide',
     ],
-    checkoutUrl: '',
     featured: true,
   },
   {
@@ -167,10 +156,6 @@ export const products: ProductItem[] = [
     tagline: 'High-throughput Python chunked I/O utility with regex resolver and resilient retry queues.',
     description:
       'A developer utility engineered for fast, multi-threaded media and asset extraction. Features pluggable regex endpoint resolvers, concurrent byte-range chunking, rate-limit backoff, and structured JSON logging.',
-    priceUsd: 15,
-    priceInr: 799,
-    commercialUsd: 45,
-    commercialInr: 2499,
     status: 'early-access',
     version: 'v0.9.5',
     technologies: ['Python', 'Multithreading', 'HTTP/Range', 'Regex', 'CLI'],
@@ -180,7 +165,6 @@ export const products: ProductItem[] = [
       'Pluggable URL parser & custom hook examples',
       'Unit test suite & packaging scripts',
     ],
-    checkoutUrl: '',
     featured: false,
   },
 ];

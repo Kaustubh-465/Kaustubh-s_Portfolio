@@ -3,15 +3,11 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { PhosphorTheme } from '../types';
 
-export type CurrencyCode = 'USD' | 'INR';
-
 interface ThemeContextValue {
   phosphor: PhosphorTheme;
   setPhosphor: (theme: PhosphorTheme) => void;
   scanlines: boolean;
   setScanlines: (enabled: boolean) => void;
-  currency: CurrencyCode;
-  setCurrency: (currency: CurrencyCode) => void;
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
@@ -19,28 +15,21 @@ const ThemeContext = createContext<ThemeContextValue>({
   setPhosphor: () => {},
   scanlines: true,
   setScanlines: () => {},
-  currency: 'USD',
-  setCurrency: () => {},
 });
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [phosphor, setPhosphorState] = useState<PhosphorTheme>('green');
   const [scanlines, setScanlinesState] = useState<boolean>(true);
-  const [currency, setCurrency] = useState<CurrencyCode>('USD');
 
   useEffect(() => {
     const savedTheme = window.localStorage.getItem('kd-phosphor') as PhosphorTheme | null;
     const savedScanlines = window.localStorage.getItem('kd-scanlines');
-    const savedCurrency = window.localStorage.getItem('kd-currency') as CurrencyCode | null;
 
     if (savedTheme && ['green', 'amber', 'cyan'].includes(savedTheme)) {
       setPhosphorState(savedTheme);
     }
     if (savedScanlines !== null) {
       setScanlinesState(savedScanlines === 'true');
-    }
-    if (savedCurrency && ['USD', 'INR'].includes(savedCurrency)) {
-      setCurrency(savedCurrency);
     }
   }, []);
 
@@ -54,10 +43,6 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     window.localStorage.setItem('kd-scanlines', String(scanlines));
   }, [scanlines]);
 
-  useEffect(() => {
-    window.localStorage.setItem('kd-currency', currency);
-  }, [currency]);
-
   return (
     <ThemeContext.Provider
       value={{
@@ -65,8 +50,6 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         setPhosphor: setPhosphorState,
         scanlines,
         setScanlines: setScanlinesState,
-        currency,
-        setCurrency,
       }}
     >
       {children}

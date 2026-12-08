@@ -3,21 +3,53 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { personalInfo } from '../data/portfolioData';
-import { Mail, Phone, Linkedin, Github, Send, CheckCircle2, MessageSquare } from 'lucide-react';
+import { sendContactMessage, buildMailtoHref } from '../lib/sendEmail';
+import {
+  Mail,
+  Phone,
+  Linkedin,
+  Github,
+  Send,
+  CheckCircle2,
+  MessageSquare,
+  Loader2,
+  AlertCircle,
+} from 'lucide-react';
 
 export const ContactSection: React.FC = () => {
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
+  const [sending, setSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) return;
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) return;
+
+    setSending(true);
+    setErrorMsg(null);
+
+    const res = await sendContactMessage({
+      name: formData.name,
+      email: formData.email,
+      subject: formData.subject,
+      message: formData.message,
+    });
+
+    setSending(false);
+
+    if (res.ok) {
+      setSubmitted(true);
       setFormData({ name: '', email: '', subject: '', message: '' });
-    }, 5000);
+    } else {
+      setErrorMsg(res.error || 'Failed to deliver message. Use the direct email button below.');
+    }
   };
+
+  const fallbackMailto = buildMailtoHref(
+    formData.subject.trim() || `Message from ${formData.name || 'Portfolio Visitor'}`,
+    `From: ${formData.name} (${formData.email})\n\n${formData.message}`
+  );
 
   return (
     <section id="contact" className="py-20 relative bg-black/25 border-t border-white/10">
@@ -31,7 +63,7 @@ export const ContactSection: React.FC = () => {
             Establish <span className="gradient-text">Contact</span>
           </h2>
           <p className="text-sm text-slate-400 mt-2 max-w-2xl">
-            Open for Data Analyst &amp; Software Engineering roles, custom product licensing, and open-source collaborations.
+            Open for Data Analyst &amp; Software Engineering roles, upcoming product access, and open-source collaborations.
           </p>
         </div>
 
@@ -132,20 +164,27 @@ export const ContactSection: React.FC = () => {
               <div>
                 <h3 className="text-lg font-bold text-white">Send Transmission</h3>
                 <p className="text-xs font-mono-tech text-slate-400">
-                  OPPORTUNITIES // PRODUCT_INQUIRIES // OSS_COLLAB
+                  DELIVERED DIRECTLY TO {personalInfo.email}
                 </p>
               </div>
             </div>
 
             {submitted ? (
-              <div className="bg-black/60 border border-white/20 p-6 rounded-xl text-center space-y-2">
+              <div className="bg-black/60 border border-white/20 p-6 rounded-xl text-center space-y-3">
                 <CheckCircle2 className="w-10 h-10 pip-text-accent mx-auto" />
                 <h4 className="text-lg font-mono-tech font-bold text-white">
-                  TRANSMISSION_CONFIRMED
+                  TRANSMISSION_DELIVERED
                 </h4>
-                <p className="text-xs text-slate-300">
-                  Thank you for reaching out. Kaustubh will respond to your message promptly.
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  Your message has been sent to Kaustubh&apos;s inbox ({personalInfo.email}).
                 </p>
+                <button
+                  type="button"
+                  onClick={() => setSubmitted(false)}
+                  className="px-4 py-2 rounded-lg bg-black/60 border border-white/15 hover:border-white/35 text-xs font-mono-tech text-slate-200"
+                >
+                  Send Another Message
+                </button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
@@ -187,7 +226,7 @@ export const ContactSection: React.FC = () => {
                     type="text"
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    placeholder="e.g. Role Discussion / Product License / OSS"
+                    placeholder="e.g. Role Discussion / Product Early Access / OSS"
                     className="w-full px-3.5 py-2.5 rounded-lg bg-black/60 border border-white/15 text-white text-sm font-mono-tech focus:outline-none focus:border-white/40 transition-colors"
                   />
                 </div>
@@ -206,12 +245,38 @@ export const ContactSection: React.FC = () => {
                   />
                 </div>
 
+                {errorMsg && (
+                  <div className="p-3.5 rounded-lg bg-rose-950/50 border border-rose-500/40 text-xs text-rose-200 space-y-2">
+                    <div className="flex items-start gap-2">
+                      <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-400" />
+                      <span>{errorMsg}</span>
+                    </div>
+                    <a
+                      href={fallbackMailto}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-black/60 border border-white/20 text-white font-mono-tech hover:border-white/40"
+                    >
+                      <Mail className="w-3.5 h-3.5" />
+                      <span>Open in Email App Instead</span>
+                    </a>
+                  </div>
+                )}
+
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-lg font-mono-tech font-bold text-xs uppercase tracking-wider pip-btn-primary transition-all"
+                  disabled={sending}
+                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-lg font-mono-tech font-bold text-xs uppercase tracking-wider pip-btn-primary transition-all disabled:opacity-60"
                 >
-                  <Send className="w-4 h-4" />
-                  <span>Transmit Message</span>
+                  {sending ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>Transmitting...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-4 h-4" />
+                      <span>Transmit Message</span>
+                    </>
+                  )}
                 </button>
               </form>
             )}

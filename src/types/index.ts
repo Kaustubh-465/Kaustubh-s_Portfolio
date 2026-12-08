@@ -56,16 +56,11 @@ export interface ProductItem {
   category: Exclude<ProductCategory, 'all'>;
   tagline: string;
   description: string;
-  priceUsd: number;
-  priceInr: number;
-  commercialUsd: number;
-  commercialInr: number;
-  status: 'available' | 'early-access' | 'coming-soon';
+  status: 'coming-soon' | 'early-access';
   version: string;
   technologies: string[];
   deliverables: string[];
   demoUrl?: string;
-  checkoutUrl?: string;
   featured?: boolean;
 }
 
