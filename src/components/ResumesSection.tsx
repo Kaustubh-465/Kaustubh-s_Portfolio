@@ -14,7 +14,7 @@ export const ResumesSection: React.FC = () => {
           <h2 className="text-2xl sm:text-3xl font-bold text-white">Download CV</h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
           {resumeFiles.map((resume) => (
             <motion.div
               key={resume.track}

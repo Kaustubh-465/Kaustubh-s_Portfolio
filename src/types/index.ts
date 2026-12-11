@@ -89,7 +89,7 @@ export interface ExperienceItem {
 }
 
 export interface ResumeFile {
-  track: 'data' | 'data-ai' | 'gamedev';
+  track: 'data' | 'python-ai';
   badge: string;
   title: string;
   filename: string;

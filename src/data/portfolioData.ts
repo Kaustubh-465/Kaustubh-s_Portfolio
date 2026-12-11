@@ -375,30 +375,21 @@ export const experienceData: ExperienceItem[] = [
 
 export const resumeFiles: ResumeFile[] = [
   {
-    track: 'data-ai',
-    badge: 'Data & AI Systems',
-    title: 'Data Analytics & AI Systems Resume',
-    filename: 'Kaustubh_Divekar_Data_AI_Resume.html',
-    downloadUrl: '/resumes/Kaustubh_Divekar_Data_AI_Resume.html',
+    track: 'python-ai',
+    badge: 'Backend, Data Eng & AI',
+    title: 'Python Backend, Data Engineering & AI Resume',
+    filename: 'Kaustubh_Divekar_Python_AI_Resume.html',
+    downloadUrl: '/resumes/Kaustubh_Divekar_Python_AI_Resume.html',
     summary:
-      'SQL, Power BI/DAX, scikit-learn ML models (R² = 0.94, 99.7% anomaly detection), Doremon Multi-Provider AI Agent, and KrishiRakshak AI.',
+      'FastAPI REST APIs, SQLAlchemy pipelines, scikit-learn ML models (R² = 0.94, 99.7% anomaly detection), Doremon Multi-Provider AI Agent, and KrishiRakshak AI.',
   },
   {
     track: 'data',
     badge: 'Data Analytics',
-    title: 'Data Analyst Resume (TCS Forage)',
+    title: 'Data Analyst Resume',
     filename: 'Kaustubh_Divekar_Data_Analyst_Resume.html',
     downloadUrl: '/resumes/Kaustubh_Divekar_Data_Analyst_Resume.html',
     summary:
-      'Focused on Exploratory Data Analysis, SQL, Power BI (DAX), Advanced Excel, Streamlit, and Tata Data Visualisation simulation.',
-  },
-  {
-    track: 'gamedev',
-    badge: 'Game Dev (C++ / Unity / Godot)',
-    title: 'Game Developer Intern Resume',
-    filename: 'Kaustubh_Divekar_Game_Developer_Resume.html',
-    downloadUrl: '/resumes/Kaustubh_Divekar_Game_Developer_Resume.html',
-    summary:
-      'Engine systems in C++ (SDL3, Raylib, EnTT ECS) and gameplay prototypes in Unity (C#) & Godot 4 (GDScript), plus NPTEL VR & AI.',
+      'SQL, Python, Power BI (DAX), Advanced Excel, Streamlit dashboards across 25,000–50,000+ records, and Tata Data Visualisation simulation.',
   },
 ];
