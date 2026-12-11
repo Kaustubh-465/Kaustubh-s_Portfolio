@@ -4,6 +4,9 @@ import { personalInfo } from '../../../data/portfolioData';
 
 export const runtime = 'nodejs';
 
+// Web3Forms public form identifier (bound to personalInfo.email; overrideable via WEB3FORMS_ACCESS_KEY).
+const FALLBACK_WEB3FORMS_KEY = 'f6a38c5d-f610-4cb6-b1dc-bd0fc53378b8';
+
 interface ContactPayload {
   name?: string;
   email?: string;
@@ -37,7 +40,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: 'Invalid email address.' }, { status: 400 });
   }
 
-  // 1. Gmail SMTP (GMAIL_APP_PASSWORD + optional GMAIL_USER)
+  // 1. Gmail SMTP (optional override via GMAIL_APP_PASSWORD)
   const gmailPass = process.env.GMAIL_APP_PASSWORD;
   const gmailUser = process.env.GMAIL_USER || personalInfo.email;
   if (gmailPass) {
@@ -65,72 +68,7 @@ export async function POST(request: Request) {
     }
   }
 
-  // 2. Web3Forms (WEB3FORMS_ACCESS_KEY)
-  const web3FormsKey = process.env.WEB3FORMS_ACCESS_KEY;
-  if (web3FormsKey) {
-    try {
-      const w3Res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          access_key: web3FormsKey,
-          name,
-          email,
-          subject: `[${personalInfo.brand}] ${subject}`,
-          message,
-        }),
-      });
-
-      const w3Json = await w3Res.json().catch(() => ({}));
-      if (!w3Res.ok || !w3Json.success) {
-        return NextResponse.json(
-          { ok: false, error: w3Json.message || 'Web3Forms delivery failed.' },
-          { status: 502 }
-        );
-      }
-
-      return NextResponse.json({ ok: true, configured: true, provider: 'web3forms' });
-    } catch {
-      return NextResponse.json(
-        { ok: false, error: 'Unable to reach Web3Forms API.' },
-        { status: 502 }
-      );
-    }
-  }
-
-  // 3. Formspree (FORMSPREE_FORM_ID)
-  const formspreeId = process.env.FORMSPREE_FORM_ID;
-  if (formspreeId) {
-    try {
-      const fpRes = await fetch(`https://formspree.io/f/${formspreeId}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          name,
-          email,
-          _subject: `[${personalInfo.brand}] ${subject}`,
-          message,
-        }),
-      });
-
-      if (!fpRes.ok) {
-        const fpErr = await fpRes.text();
-        return NextResponse.json(
-          { ok: false, error: `Formspree error: ${fpErr}` },
-          { status: 502 }
-        );
-      }
-
-      return NextResponse.json({ ok: true, configured: true, provider: 'formspree' });
-    } catch {
-      return NextResponse.json(
-        { ok: false, error: 'Unable to reach Formspree API.' },
-        { status: 502 }
-      );
-    }
-  }
-
-  // 4. Resend (RESEND_API_KEY)
+  // 2. Resend (optional override via RESEND_API_KEY)
   const resendKey = process.env.RESEND_API_KEY;
   if (resendKey) {
     const fromAddress =
@@ -162,13 +100,66 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true, configured: true, provider: 'resend' });
   }
 
-  return NextResponse.json(
-    {
-      ok: false,
-      configured: false,
-      error:
-        'Direct email delivery is not configured on the server yet. Add WEB3FORMS_ACCESS_KEY or GMAIL_APP_PASSWORD in Vercel Environment Variables.',
-    },
-    { status: 503 }
-  );
+  // 3. Formspree (optional override via FORMSPREE_FORM_ID)
+  const formspreeId = process.env.FORMSPREE_FORM_ID;
+  if (formspreeId) {
+    try {
+      const fpRes = await fetch(`https://formspree.io/f/${formspreeId}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name,
+          email,
+          _subject: `[${personalInfo.brand}] ${subject}`,
+          message,
+        }),
+      });
+
+      if (!fpRes.ok) {
+        const fpErr = await fpRes.text();
+        return NextResponse.json(
+          { ok: false, error: `Formspree error: ${fpErr}` },
+          { status: 502 }
+        );
+      }
+
+      return NextResponse.json({ ok: true, configured: true, provider: 'formspree' });
+    } catch {
+      return NextResponse.json(
+        { ok: false, error: 'Unable to reach Formspree API.' },
+        { status: 502 }
+      );
+    }
+  }
+
+  // 4. Web3Forms (uses WEB3FORMS_ACCESS_KEY env var or the public form key)
+  const web3FormsKey = process.env.WEB3FORMS_ACCESS_KEY || FALLBACK_WEB3FORMS_KEY;
+  try {
+    const w3Res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        access_key: web3FormsKey,
+        name,
+        email,
+        subject: `[${personalInfo.brand}] ${subject}`,
+        message,
+      }),
+    });
+
+    const w3Json = await w3Res.json().catch(() => ({}));
+    if (!w3Res.ok || !w3Json.success) {
+      return NextResponse.json(
+        { ok: false, error: w3Json.message || 'Web3Forms delivery failed.' },
+        { status: 502 }
+      );
+    }
+
+    return NextResponse.json({ ok: true, configured: true, provider: 'web3forms' });
+  } catch {
+    return NextResponse.json(
+      { ok: false, error: 'Unable to reach Web3Forms API.' },
+      { status: 502 }
+    );
+  }
 }
