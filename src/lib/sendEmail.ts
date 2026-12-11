@@ -8,6 +8,8 @@ export interface EmailRequest {
   email: string;
   subject?: string;
   message: string;
+  website?: string;
+  startedAt?: number;
 }
 
 export interface EmailResult {
@@ -17,20 +19,33 @@ export interface EmailResult {
 }
 
 /**
- * Sends a message directly via /api/contact, with direct browser Web3Forms
- * fallback if the serverless relay encounters a network/WAF block.
+ * Sends a message directly via /api/contact (which enforces origin checks,
+ * rate limits, honeypot filtering, and input bounds), with direct Web3Forms
+ * fallback only if the serverless relay encounters a 5xx/network failure.
  */
 export async function sendContactMessage(payload: EmailRequest): Promise<EmailResult> {
   const name = payload.name.trim();
   const email = payload.email.trim();
   const subject = payload.subject?.trim() || `New message from ${name} via ${personalInfo.brand}`;
   const message = payload.message.trim();
+  const website = payload.website?.trim() || '';
+
+  if (website) {
+    return { ok: true, provider: 'filtered' };
+  }
 
   try {
     const apiRes = await fetch('/api/contact', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, email, subject, message }),
+      body: JSON.stringify({
+        name,
+        email,
+        subject,
+        message,
+        website,
+        startedAt: payload.startedAt,
+      }),
     });
 
     const apiData = await apiRes.json().catch(() => ({}));
@@ -38,7 +53,7 @@ export async function sendContactMessage(payload: EmailRequest): Promise<EmailRe
       return { ok: true, provider: apiData.provider || 'api' };
     }
 
-    // Only stop early on validation (4xx) errors from our own API.
+    // Stop early on 4xx client/rate-limit/origin errors so fallback cannot bypass protections.
     if (apiRes.status >= 400 && apiRes.status < 500) {
       return {
         ok: false,
@@ -46,7 +61,7 @@ export async function sendContactMessage(payload: EmailRequest): Promise<EmailRe
       };
     }
   } catch {
-    // Fall through to direct Web3Forms browser request.
+    // Fall through to direct Web3Forms browser request on network failure.
   }
 
   try {

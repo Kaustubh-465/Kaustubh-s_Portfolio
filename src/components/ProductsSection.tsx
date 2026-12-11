@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { products } from '../data/portfolioData';
 import { ProductCategory, ProductItem } from '../types';
@@ -13,9 +13,11 @@ export const ProductsSection: React.FC = () => {
   const [useCase, setUseCase] = useState<'personal' | 'commercial'>('personal');
   const [buyerName, setBuyerName] = useState('');
   const [buyerEmail, setBuyerEmail] = useState('');
+  const [honeypot, setHoneypot] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [waitlistRef, setWaitlistRef] = useState<string | null>(null);
+  const openedAtRef = useRef<number>(0);
 
   const displayedProducts = products.filter((p) =>
     filter === 'all' ? true : p.category === filter
@@ -26,9 +28,11 @@ export const ProductsSection: React.FC = () => {
     setUseCase('personal');
     setBuyerName('');
     setBuyerEmail('');
+    setHoneypot('');
     setSubmitting(false);
     setSubmitError(null);
     setWaitlistRef(null);
+    openedAtRef.current = Date.now();
   };
 
   const handleWaitlistSubmit = async (e: React.FormEvent) => {
@@ -44,6 +48,8 @@ export const ProductsSection: React.FC = () => {
       email: buyerEmail.trim(),
       subject: `Early Access Request: ${selectedProduct.title} (${selectedProduct.sku})`,
       message: `Product: ${selectedProduct.title} (${selectedProduct.sku} / ${selectedProduct.version})\nIntended Use: ${useCase === 'personal' ? 'Personal Use' : 'Team / Commercial'}\nRequester Name: ${senderName}\nRequester Email: ${buyerEmail.trim()}\n\nRequested notification & early access when launched.`,
+      website: honeypot,
+      startedAt: openedAtRef.current,
     });
 
     setSubmitting(false);
@@ -201,7 +207,23 @@ export const ProductsSection: React.FC = () => {
                   </p>
                 </div>
               ) : (
-                <form onSubmit={handleWaitlistSubmit} className="space-y-4">
+                <form onSubmit={handleWaitlistSubmit} className="space-y-4 relative">
+                  <div
+                    aria-hidden="true"
+                    className="absolute -left-[9999px] top-auto w-px h-px overflow-hidden opacity-0 pointer-events-none"
+                  >
+                    <label htmlFor="waitlist-website">Website</label>
+                    <input
+                      id="waitlist-website"
+                      name="website"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={honeypot}
+                      onChange={(e) => setHoneypot(e.target.value)}
+                    />
+                  </div>
+
                   <div className="grid grid-cols-2 gap-2.5">
                     <button
                       type="button"
@@ -229,6 +251,7 @@ export const ProductsSection: React.FC = () => {
 
                   <input
                     type="text"
+                    maxLength={100}
                     value={buyerName}
                     onChange={(e) => setBuyerName(e.target.value)}
                     placeholder="Your name"
@@ -237,6 +260,7 @@ export const ProductsSection: React.FC = () => {
                   <input
                     type="email"
                     required
+                    maxLength={160}
                     value={buyerEmail}
                     onChange={(e) => setBuyerEmail(e.target.value)}
                     placeholder="Your email *"
